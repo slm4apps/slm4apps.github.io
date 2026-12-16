@@ -228,8 +228,10 @@
         <div class="wrap">
           <p class="eyebrow reveal">07 / INSTALL</p>
           <h2 class="reveal">Install and run the hello example.</h2>
-          <p class="muted reveal">One command installs Neno. It puts <code>neno</code> on your PATH and fetches the model from <a href="https://huggingface.co/slm4apps/Neno">huggingface.co/slm4apps/Neno</a>, checked against its sha256. It works on macOS (Apple silicon), Linux (x86-64 and arm64) and Windows 11; on Windows the PowerShell line is <code>irm https://raw.githubusercontent.com/slm4apps/neno/main/install.ps1 | iex</code>. The code is at <a href="https://github.com/slm4apps/neno">github.com/slm4apps/neno</a>.</p>
+          <p class="muted reveal">One command installs Neno. It puts <code>neno</code> on your PATH and fetches the model from <a href="https://huggingface.co/slm4apps/Neno">huggingface.co/slm4apps/Neno</a>, checked against its sha256. It works on macOS (Apple silicon), Linux (x86-64 and arm64) and Windows 11. The code is at <a href="https://github.com/slm4apps/neno">github.com/slm4apps/neno</a>.</p>
           <pre class="code reveal" aria-label="Install commands"><span class="ln">curl -fsSL https://raw.githubusercontent.com/slm4apps/neno/main/install.sh | sh</span><span class="ln">neno run --time 15 ~/.neno/examples/hello.neno</span></pre>
+          <p class="small reveal">On Windows, the first line in PowerShell is:</p>
+          <pre class="code reveal" aria-label="Install command for Windows"><span class="ln">irm https://raw.githubusercontent.com/slm4apps/neno/main/install.ps1 | iex</span></pre>
           <p class="small reveal">Open a new terminal after the first line. The second line builds the example and runs it for 15 seconds. In another terminal, <code>curl http://127.0.0.1:8080/</code> answers <code>Hello, world</code>. More example apps, each with a web page, are in <code>~/.neno/examples</code>.</p>
         </div>
       </section>
