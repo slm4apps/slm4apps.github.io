@@ -14,10 +14,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 .wrap { width:min(1080px, 92vw); margin:0 auto; }
 .skip { position:absolute; left:-999px; top:0; background:var(--accent); color:#15130F; padding:.5rem 1rem; z-index:50; }
 .skip:focus { left:0; }
-.top { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center; padding:1.1rem 0; font-size:.95rem; }
+html { scroll-padding-top:4.5rem; }
+@media (max-width:760px) { .top { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; } .top .here { margin-right:.5rem; } }
+.topbar { position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.top { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center; padding:.7rem 0; font-size:.95rem; }
 .top a { text-decoration:none; color:var(--muted); } .top a:hover { color:var(--accent); }
-.top .home { color:var(--text); font-weight:700; margin-right:auto; display:flex; align-items:center; gap:.6rem; }
-.top .home img { border-radius:8px; }
+.top .back { color:var(--text); font-weight:600; }
+.top .back:hover { color:var(--accent); text-decoration:underline; }
+.top .here { color:var(--muted); margin-right:auto; display:flex; align-items:center; gap:.45rem; }
+.top .here img { border-radius:6px; }
 .eyebrow { color:var(--accent); font-family:var(--mono); letter-spacing:.08em; margin:0 0 .6rem; font-size:.9rem; }
 h1 { font-size:clamp(2.6rem, 8vw, 5.4rem); line-height:1.02; letter-spacing:-.03em; margin:0 0 1.1rem; }
 h1 em { font-style:normal; color:var(--accent); }
@@ -252,3 +257,5 @@ svg.ico, .pi svg, .one-i svg, .pb svg, .pg-lock svg { fill:none; stroke:currentC
   .pulse u { animation:pls 1.4s ease-in-out infinite alternate; } .pulse u:nth-child(odd) { animation-delay:-.5s; } .pulse u:nth-child(3n) { animation-delay:-.9s; }
   @keyframes pls { from { transform:scaleY(.25); } to { transform:scaleY(1); } }
 }
+
+.cta-mark { display:block; margin:0 auto 1.1rem; border-radius:18px; }
