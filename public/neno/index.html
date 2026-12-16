@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neno: English in, a native server out</title>
+    <meta name="description" content="Neno is a language for backend servers that reads like English. A model of about half a million parameters does everything: it emits every byte of the program, and the result is one native executable that serves the page, the API and the data." />
+    <link rel="canonical" href="https://slm4apps.github.io/neno/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/neno-icon.svg" />
+    <meta name="theme-color" content="#15130F" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content="Neno: English in, a native server out" />
+    <meta property="og:description" content="Ten lines of English become a native server. A half million parameter model emits every byte of it." />
+    <meta property="og:url" content="https://slm4apps.github.io/neno/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://slm4apps.github.io/brand/slm4apps-og-1200x630.png" />
+    <link rel="stylesheet" href="/neno/neno.css" />
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="/neno/config.js"></script>
+    <script src="/neno/demo-shim.js"></script>
+    <script src="/neno/neno.js" defer></script>
+    <script src="/neno/replay.js" defer></script>
+    <script src="/neno/hero.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav class="top" aria-label="Neno">
+        <a class="home" href="/"><img src="/brand/neno-icon.svg" width="28" height="28" alt="" />slm4apps</a>
+        <a href="#what">What it is</a>
+        <a href="#demos">Apps and demos</a>
+        <a href="#how">How it works</a>
+        <a href="#why">Why a model</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/slm4apps/neno">GitHub</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <header class="hero">
+        <div class="stage">
+        <canvas class="fx" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <p class="eyebrow">NENO / ENGLISH IN, SERVER OUT</p>
+          <h1>Ten lines of English.<br /><em>One native server.</em></h1>
+          <p class="lede">Neno is a language for backend servers that reads like English. A small model does everything: it emits every byte of the program, from your routes down to the code that talks to the network. The shell only links the pieces and writes the file. The result is a single program that serves your page, your API and your data.</p>
+          <div class="actions">
+            <a class="btn" href="#demos">See the demos</a>
+            <a class="btn ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        </div>
+        <div class="wrap proof">
+          <div class="replay" id="replay" role="group" aria-labelledby="rp-title" hidden>
+            <div class="rp-bar">
+              <span class="rp-dot" aria-hidden="true"></span>
+              <span class="rp-title" id="rp-title">todo.neno</span>
+              <span class="rp-label">A real build, replayed</span>
+              <div class="rp-ctl">
+                <button type="button" class="rp-btn" id="rp-play"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path id="rp-ico" d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><span id="rp-play-t">Pause</span></button>
+                <button type="button" class="rp-btn" id="rp-restart"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5a4.5 4.5 0 1 1-4.2 3M1 1v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restart</span></button>
+              </div>
+            </div>
+            <div class="rp-prog" aria-hidden="true"><i id="rp-prog"></i></div>
+            <div class="rp-panes">
+              <div class="rp-pane">
+                <p class="rp-h">The English you write</p>
+                <ol class="rp-rows" id="rp-rows" aria-hidden="true"></ol>
+              </div>
+              <div class="rp-pane rp-codepane">
+                <p class="rp-h">What the model writes <span class="rp-count"><b id="rp-count">0</b> bytes</span></p>
+                <div class="rp-hex" id="rp-hex" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="rp-built" id="rp-built">
+              <span class="rp-stamp">BUILT</span>
+              <span class="rp-fact"><b id="rp-f-bytes"></b> bytes from the model</span>
+              <span class="rp-fact"><b id="rp-f-ms"></b> ms to build</span>
+            </div>
+            <p class="rp-h rp-h2">Then the built program answered, on 127.0.0.1</p>
+            <div class="rp-net" id="rp-net" aria-hidden="true"></div>
+            <p class="sr" id="rp-sr"></p>
+          </div>
+        </div>
+      </header>
+
+      <section class="sec" id="what">
+        <div class="wrap cols">
+          <div class="reveal">
+            <p class="eyebrow">01 / WHAT IT IS</p>
+            <h2>You write what the server should do.</h2>
+            <p class="muted">Ten lines describe a table, a way to list it and a way to add to it. Neno turns them into one executable that listens on a port and answers HTTP itself.</p>
+            <p class="muted">The model writes the whole program. That includes the routines underneath: the code that opens a socket, reads a request, builds JSON, stores a row and hashes a password.</p>
+          </div>
+          <pre class="code" aria-label="A Neno program of ten lines"><span class="ln"><span class="kw">serve on port</span> 8080</span><span class="ln"> </span><span class="ln"><span class="kw">serve the files in</span> "public"</span><span class="ln"> </span><span class="ln"><span class="kw">there is a table</span> todos with title, done as true or false defaulting to false, created as a time</span><span class="ln"> </span><span class="ln"><span class="kw">when someone GETs</span> /api/todos</span><span class="ln">  find all the todos in todos</span><span class="ln">  reply with the todos as JSON</span><span class="ln"> </span><span class="ln"><span class="kw">when someone POSTs</span> /api/todos</span><span class="ln">  the body must have a title</span><span class="ln">  add it to todos</span><span class="ln">  reply 201 with the new todo as JSON</span></pre>
+        </div>
+        <div class="wrap">
+          <div class="one reveal" aria-label="Page, API and database come out of one file">
+            <span class="one-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Page</span>
+            <span class="one-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>API</span>
+            <span class="one-i"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</span>
+            <span class="one-eq" aria-hidden="true"></span>
+            <span class="one-i one-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM15 2v5h5"/></svg>One file</span>
+          </div>
+          <p class="small reveal">The word neno is Swahili for &ldquo;word&rdquo;.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="demos">
+        <div class="wrap">
+          <p class="eyebrow reveal" id="apps">02 / APPS AND DEMOS</p>
+          <h2 class="reveal">Four real apps. One file each.</h2>
+          <p class="muted reveal">Page, API and database in a single native program. Each demo is a real Neno server. Open one and use it.</p>
+          <div class="apps reveal">
+            <div class="card app" data-app="shortener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+              <span class="kind">URL shortener</span><h3>Snip</h3>
+              <span class="pill" data-state="checking">Checking</span>
+              <ol class="wk"><li>Paste a long link</li><li>Get a short one</li><li>Open it and watch it redirect</li><li>See the hit counts</li></ol>
+              <div class="go"><a class="btn" data-open data-self="true" aria-disabled="true">Open Snip</a></div>
+            </div>
+            <div class="card app" data-app="todo">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/></svg>
+              <span class="kind">To do list</span><h3>Daily</h3>
+              <span class="pill" data-state="checking">Checking</span>
+              <ol class="wk"><li>Add a task</li><li>Tick it off</li><li>Edit its title</li><li>Delete it</li></ol>
+              <div class="go"><a class="btn" data-open data-site="/neno/demos/daily/" aria-disabled="true">Open Daily</a></div>
+            </div>
+            <div class="card app" data-app="petstore">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-5.5 3-5.5 5.5 0 2 1.6 2.5 3 2.5 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.4 0 3-.5 3-2.5C17.5 14 15 11 12 11z"/></svg>
+              <span class="kind">Pet store</span><h3>Paws</h3>
+              <span class="pill" data-state="checking">Checking</span>
+              <ol class="wk"><li>Browse the pets</li><li>Add or edit one</li><li>Place an order</li><li>Look the order up</li></ol>
+              <div class="go"><a class="btn" data-open data-site="/neno/demos/paws/" aria-disabled="true">Open Paws</a></div>
+            </div>
+            <div class="card app">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M15.5 15v-1.5a2 2 0 0 1 4 0V15"/></svg>
+              <span class="kind">Notes with login</span><h3>Jot</h3>
+              <ol class="wk"><li>Sign up</li><li>Log in</li><li>Write a note</li><li>Read it back</li></ol>
+            </div>
+          </div>
+          <p class="note" id="offline-note"><strong>The live demo is offline right now.</strong> The walkthrough on each card shows what you would see. Come back later, or build the examples yourself, see <a href="#install">Install</a>.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="how">
+        <div class="wrap">
+          <p class="eyebrow reveal">03 / HOW IT WORKS</p>
+          <h2 class="reveal">From a sentence to a server.</h2>
+          <ol class="pipe reveal">
+            <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span><h3>English line</h3><code>add it to todos</code><p>You write the app in English.</p></li>
+            <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Model</h3><p>Writes the code for each line, and every routine those lines call.</p></li>
+            <li class="pn"><span class="pi cells" aria-hidden="true"><i style="--o:.9"></i><i style="--o:.4"></i><i style="--o:.7"></i><i style="--o:.3"></i><i style="--o:.6"></i><i style="--o:1"></i><i style="--o:.5"></i><i style="--o:.8"></i><i style="--o:.35"></i></span><h3>Bytes</h3><p>The shell checks everything the model writes.</p></li>
+            <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>Shell places and links</h3><p>It places the model's code, your text and your files into one executable. It never writes an instruction.</p></li>
+            <li class="pn pe"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM15 2v5h5"/></svg></span><h3>One executable</h3><p>Page, API and database in one file.</p></li>
+          </ol>
+          <p class="muted reveal" style="margin-top:1.4rem">The same source and model always give the same bytes.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="why">
+        <div class="wrap">
+          <p class="eyebrow reveal">04 / WHY A MODEL</p>
+          <h2 class="reveal">No compiler. No runtime. Just a model.</h2>
+          <p class="muted reveal">Neno replaces grammar rules and runtime libraries with half a million learned parameters. English goes in; the program comes out.</p>
+          <div class="vs reveal">
+            <div class="vp old"><p class="vh">A normal compiler</p><div class="vb big">Grammar rules</div><div class="vb big">Runtime library</div></div>
+            <div class="vx" aria-hidden="true">vs</div>
+            <div class="vp new"><p class="vh">Neno</p><div class="vb tiny">One small model</div><p class="vc">Half a million parameters</p></div>
+          </div>
+          <div class="apps why reveal">
+            <div class="card"><span class="kind">The model</span><h3>Writes the program</h3><p>It reads one line of English and writes the machine code for that line, and the routines underneath.</p></div>
+            <div class="card"><span class="kind">The shell</span><h3>Checks and links</h3><p>An ordinary program splits the source, checks what the model wrote, places the pieces and writes the file.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="plugins">
+        <div class="wrap">
+          <p class="eyebrow reveal">05 / PLUGINS</p>
+          <h2 class="reveal">Built in, and one line to add more.</h2>
+          <p class="muted reveal">Sockets, HTTP, JSON, crypto and storage are built in, and only what your app uses ends up in the program. Need more? Write <code>use the mail plugin</code>.</p>
+          <div class="pg reveal">
+            <div class="pg-prog">
+              <p class="vh">Your program</p>
+              <div class="pg-blocks">
+                <span class="pb">core</span><span class="pb">json</span><span class="pb">crypto</span><span class="pb">store</span>
+                <span class="pb add"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><code>use the mail plugin</code></span>
+              </div>
+              <p class="pg-key"><span class="k b">Built in</span><span class="k a">Added</span></p>
+            </div>
+            <div class="pg-lock">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <p>Every plugin is pinned by hash in the lock file.</p>
+            </div>
+          </div>
+          <div class="apps why reveal">
+            <div class="card"><span class="kind">Neno plugin</span><h3>Plain Neno</h3><p>Its phrases are defined with ordinary Neno statements. The model compiles it like app code.</p></div>
+            <div class="card"><span class="kind">Model written plugin</span><h3>New routines</h3><p>For new machine routines, the model learns them once and then writes the plugin file itself.</p></div>
+            <div class="card"><span class="kind">Foreign plugin</span><h3>Someone else's binary</h3><p>It is checked against its hash, marked foreign everywhere it shows up, and sandboxed until you accept it once.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="fast">
+        <div class="wrap">
+          <p class="eyebrow reveal">06 / SMALL AND FAST</p>
+          <h2 class="reveal">Small and fast.</h2>
+          <div class="mt reveal">
+            <div class="tile"><b>1.3<small> MB</small></b><span>Program size, database engine included</span><i class="meter" style="--v:13%" aria-hidden="true"><u></u></i></div>
+            <div class="tile"><b>4.2<small> MB</small></b><span>Memory while running</span><i class="meter" style="--v:42%" aria-hidden="true"><u></u></i></div>
+            <div class="tile"><b><small>about </small>1,750</b><span>Requests a second</span><i class="pulse" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div>
+            <div class="tile"><b>71<small> to </small>115<small> ms</small></b><span>From launch to first answer</span><i class="range" style="--a:47%;--b:77%" aria-hidden="true"><u></u></i></div>
+          </div>
+          <p class="small reveal">Measured on a mid range phone.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="install">
+        <div class="wrap">
+          <p class="eyebrow reveal">07 / INSTALL</p>
+          <h2 class="reveal">Install and run the hello example.</h2>
+          <p class="muted reveal">You need a Mac with Apple silicon, Rust (cargo) and a C compiler. <code>xcode-select --install</code> gives you the compiler. The installer downloads the model file from <a href="https://huggingface.co/slm4apps/Neno">huggingface.co/slm4apps/Neno</a> (tag v0.1.0) and checks it against its sha256. The code is at <a href="https://github.com/slm4apps/neno">github.com/slm4apps/neno</a>.</p>
+          <pre class="code reveal" aria-label="Install commands"><span class="ln">git clone https://github.com/slm4apps/neno</span><span class="ln">cd neno</span><span class="ln">./install.sh</span><span class="ln">echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</span><span class="ln">neno run --time 15 examples/hello.neno</span></pre>
+          <p class="small reveal">The last command builds the example and runs it for 15 seconds. In a second terminal, <code>curl http://127.0.0.1:8080/</code> answers <code>Hello, world</code>. More example apps, each with a web page, are in <code>examples</code>.</p>
+        </div>
+      </section>
+
+      <section class="sec cta" id="get">
+        <div class="wrap reveal">
+          <h2>Get Neno.</h2>
+          <div class="actions">
+            <a class="btn" href="https://github.com/slm4apps/neno">GitHub</a>
+            <a class="btn ghost" href="https://huggingface.co/slm4apps/Neno">Hugging Face</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p><a href="/">Back to slm4apps</a> &middot; <a href="/maris3d/">Maris3D</a> &middot; <a href="/terraville/">Terraville</a></p>
+        <p>Open. Local. Yours.</p>
+        <p class="small">This page uses no trackers and no cookies.</p>
+      </div>
+    </footer>
+  </body>
+</html>

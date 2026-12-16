@@ -14,6 +14,7 @@ const TERRAVILLE_HF = 'https://huggingface.co/slm4apps/Terraville'
 const TERRAVILLE_DEMO = 'https://huggingface.co/spaces/slm4apps/Terraville'
 const MARIS3D = 'https://slm4apps.github.io/maris3d/'
 const TERRAVILLE_PAGE = 'https://slm4apps.github.io/terraville/'
+const NENO = 'https://slm4apps.github.io/neno/'
 const SCENEBENCH = 'https://github.com/slm4apps/scenebench'
 const REELS = 'https://github.com/slm4apps/reels'
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -71,7 +72,7 @@ const CARDS = [
     back: (
       <>
         <div className="sizebar"><i /></div>
-        <p>Terraville has 5.86 million parameters and runs in a browser tab. Maris3D has 0.5 billion: its base file is 531 MB, and on an 8 GB Mac it uses about 0.58 GB of memory.</p>
+        <p>Terraville has 5.86 million parameters and runs in a browser tab. Maris3D has 0.5 billion: its base file is 531 MB plus a 12 MB adapter, and on a 4-core laptop CPU it runs in 876 MB of memory (version 0.2.1).</p>
       </>
     ),
   },
@@ -82,7 +83,7 @@ const CARDS = [
     back: (
       <>
         <div className="icon"><WifiOff /></div>
-        <p>Our models run on the computer you already own, with no network, no account and no API key. Maris3D runs on an 8 GB laptop. On an 8 GB Mac one Maris3D answer takes about 0.6 seconds. Your prompts and your files stay on your machine.</p>
+        <p>Our models run on the computer you already own, with no network, no account and no API key. Maris3D version 0.2.1 generates about 28.5 tokens per second on a 4-core Intel laptop CPU (i7-6700HQ, three runs, no GPU). Your prompts and your files stay on your machine.</p>
       </>
     ),
   },
@@ -288,6 +289,15 @@ function Family() {
             <em>Open the Terraville page</em>
           </a>
         </Reveal>
+        <Reveal delay={0.15}>
+          <a className="model-card live" href={NENO}>
+            <img src={`${BASE}brand/neno-icon.svg`} width={64} height={64} alt="" />
+            <span className="status">Preview</span>
+            <b>Neno, English in, a server out</b>
+            <span>A small language that reads like English, compiled by a model of about half a million parameters into one native server of about 210 KB. Four demo apps.</span>
+            <em>Open the Neno page</em>
+          </a>
+        </Reveal>
         <Reveal delay={0.2}>
           <div className="model-card empty">
             <span className="status">Planned</span>
@@ -308,7 +318,7 @@ function Family() {
           <div className="model-card empty">
             <span className="status">Planned</span>
             <b>Reels</b>
-            <span>Keep a scene as a small text file: every tool call and the app's answer. Replay it with no model, see what changed between versions in git, share it in a few kilobytes. Today there is one recorded sample and a written plan.</span>
+            <span>Version control for 3D scenes and models. A scene is saved as how it was built: a small text file, one step per line, with the action sent to the app and the app's answer. Keep it in git, read a diff, replay it in your own copy of the app. Early code exists (a Blender add-on and a browser replayer); no command line or package yet.</span>
             <em>Planned</em>
           </div>
         </Reveal>
@@ -410,9 +420,11 @@ function Footer() {
         <a href="https://huggingface.co/slm4apps">Hugging Face</a>
         <a href={MARIS3D}>Maris3D</a>
         <a href={TERRAVILLE_PAGE}>Terraville</a>
+        <a href={NENO}>Neno</a>
         <a href={`${REPO}/issues`}>Issues and questions</a>
       </p>
       <p>Models, code and docs are Apache-2.0. The Blender add-on is GPL-3.0-or-later. See <a href="#licences">Licences</a>.</p>
+      <p className="small">Blender is a trademark of the Blender Foundation. slm4apps is not affiliated with or endorsed by it.</p>
       <p className="small">This page uses no trackers, no cookies and no outside servers.</p>
     </footer>
   )

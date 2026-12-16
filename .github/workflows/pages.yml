@@ -1,6 +1,4 @@
-# DRAFT (not pushed). Becomes .github/workflows/pages.yml in the future repo slm4apps/slm4apps.github.io,
-# where the contents of this folder are the repo root. Deploys https://slm4apps.github.io/ (Vite base '/').
-# Same steps as the Maris3D workflow.
+# Deploys https://slm4apps.github.io/ (Vite base '/') on push to main. Same steps as the Maris3D workflow.
 name: pages
 
 on:

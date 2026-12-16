@@ -44,6 +44,7 @@ export default function Hero() {
         <a href="#what">Small models</a>
         <a href="https://slm4apps.github.io/maris3d/">Maris3D</a>
         <a href="https://slm4apps.github.io/terraville/">Terraville</a>
+        <a href="https://slm4apps.github.io/neno/">Neno</a>
         <a href="#family">Products</a>
         <a href="#workshop">Workshop</a>
         <a href="#contribute">Contribute</a>
@@ -104,6 +105,7 @@ export default function Hero() {
           <a className="btn" href="#family">Our products</a>
           <a className="btn ghost" href="https://slm4apps.github.io/maris3d/">Maris3D</a>
           <a className="btn ghost" href="https://slm4apps.github.io/terraville/">Terraville</a>
+          <a className="btn ghost" href="https://slm4apps.github.io/neno/">Neno</a>
         </div>
       </div>
       <p className="hero-hint">{use3d ? 'Move the mouse: the field bends.' : ''}</p>
