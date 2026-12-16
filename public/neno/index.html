@@ -219,6 +219,8 @@
             <div class="tile"><b>71<small> to </small>115<small> ms</small></b><span>From launch to first answer</span><i class="range" style="--a:47%;--b:77%" aria-hidden="true"><u></u></i></div>
           </div>
           <p class="small reveal">Measured on a mid range phone.</p>
+          <img class="cmp reveal" src="/neno/compare.svg" width="800" height="352" loading="lazy" alt="Requests a second on the same phone. Look-ups that miss, 16 clients: Neno 1,705, Rust 1,602, Go 1,385, Express 527, Flask 209. Look-ups that hit, 64 clients: Rust 2,006, Go 1,954, Neno 1,613, Express 485, Flask 197." />
+          <p class="small reveal">On reads Neno runs with Rust and Go, about three times Express and eight times Flask.</p>
         </div>
       </section>
 
