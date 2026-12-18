@@ -16,6 +16,7 @@ const MARIS3D = 'https://slm4apps.github.io/maris3d/'
 const TERRAVILLE_PAGE = 'https://slm4apps.github.io/terraville/'
 const NENO = 'https://slm4apps.github.io/neno/'
 const SCENEBENCH = 'https://github.com/slm4apps/scenebench'
+const SCENEBENCH_PAGE = 'https://slm4apps.github.io/scenebench/'
 const REELS = 'https://github.com/slm4apps/reels'
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -293,8 +294,8 @@ function Family() {
           <a className="model-card live" href={NENO}>
             <img src={`${BASE}brand/neno-icon.svg`} width={64} height={64} alt="" />
             <span className="status">Preview</span>
-            <b>Neno, English in, a server out</b>
-            <span>A small language that reads like English, compiled by a model of about half a million parameters into one native server of about 210 KB. Four demo apps.</span>
+            <b>Neno: English in, native binary out</b>
+            <span>Backend servers written in plain English. A half million parameter model writes the machine code: one native file with page, API and database.</span>
             <em>Open the Neno page</em>
           </a>
         </Reveal>
@@ -307,12 +308,12 @@ function Family() {
           </div>
         </Reveal>
         <Reveal delay={0.25}>
-          <div className="model-card empty">
-            <span className="status">Coming soon</span>
+          <a className="model-card live" href={SCENEBENCH_PAGE}>
+            <span className="status">Open</span>
             <b>SLM4Apps SceneBench 1.0</b>
-            <span>One yardstick for small models that build scenes with tools: 4,245 items, every score measured and shown with its set size.</span>
-            <em>Results soon</em>
-          </div>
+            <span>One yardstick for small models that build scenes with tools: 4,269 items in 10 areas, every score measured and shown with its set size. Items on GitHub and Hugging Face.</span>
+            <em>See the results</em>
+          </a>
         </Reveal>
         <Reveal delay={0.3}>
           <div className="model-card empty">

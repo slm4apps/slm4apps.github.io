@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Neno: English in, a native server out</title>
-    <meta name="description" content="Neno is a language for backend servers that reads like English. A model of about half a million parameters does everything: it emits every byte of the program, and the result is one native executable that serves the page, the API and the data." />
+    <title>Neno: English in, native binary out</title>
+    <meta name="description" content="Neno is a language for backend servers that reads like English. A model of about half a million parameters writes the machine code for every line, and you get one native executable that serves the page, the API and the data." />
     <link rel="canonical" href="https://slm4apps.github.io/neno/" />
     <link rel="icon" type="image/svg+xml" href="/brand/neno-icon.svg" />
     <meta name="theme-color" content="#15130F" />
     <meta name="color-scheme" content="dark light" />
-    <meta property="og:title" content="Neno: English in, a native server out" />
-    <meta property="og:description" content="Ten lines of English become a native server. A half million parameter model emits every byte of it." />
+    <meta property="og:title" content="Neno: English in, native binary out" />
+    <meta property="og:description" content="Write your server in English. A half million parameter model writes the native binary." />
     <meta property="og:url" content="https://slm4apps.github.io/neno/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://slm4apps.github.io/brand/slm4apps-og-1200x630.png" />
@@ -47,9 +47,9 @@
         <div class="stage">
         <canvas class="fx" aria-hidden="true"></canvas>
         <div class="wrap">
-          <p class="eyebrow">NENO / ENGLISH IN, SERVER OUT</p>
-          <h1>Ten lines of English.<br /><em>One native server.</em></h1>
-          <p class="lede">Neno is a language for backend servers that reads like English. A small model does everything: it emits every byte of the program, from your routes down to the code that talks to the network. The shell only links the pieces and writes the file. The result is a single program that serves your page, your API and your data.</p>
+          <p class="eyebrow">NENO / ENGLISH IN, NATIVE BINARY OUT</p>
+          <h1>Write your server in English.<br /><em>A small model writes the native binary.</em></h1>
+          <p class="lede">You write lines like "when someone GETs /api/todos" and "reply with the todos". A model of about half a million parameters writes the CPU instructions for each one, with no C, no LLVM and no interpreter, and you get one executable of about 1.3 MB.</p>
           <div class="actions">
             <a class="btn" href="#demos">See the demos</a>
             <a class="btn ghost" href="#how">How it works</a>
@@ -95,7 +95,7 @@
           <div class="reveal">
             <p class="eyebrow">01 / WHAT IT IS</p>
             <h2>You write what the server should do.</h2>
-            <p class="muted">Ten lines describe a table, a way to list it and a way to add to it. Neno turns them into one executable that listens on a port and answers HTTP itself.</p>
+            <p class="muted">Ten lines describe a table, a way to list it and a way to add to it. A small model compiles them into one native executable that listens on a port and answers HTTP itself.</p>
             <p class="muted">The model writes the whole program. That includes the routines underneath: the code that opens a socket, reads a request, builds JSON, stores a row and hashes a password.</p>
           </div>
           <pre class="code" aria-label="A Neno program of ten lines"><span class="ln"><span class="kw">serve on port</span> 8080</span><span class="ln"> </span><span class="ln"><span class="kw">serve the files in</span> "public"</span><span class="ln"> </span><span class="ln"><span class="kw">there is a table</span> todos with title, done as true or false defaulting to false, created as a time</span><span class="ln"> </span><span class="ln"><span class="kw">when someone GETs</span> /api/todos</span><span class="ln">  find all the todos in todos</span><span class="ln">  reply with the todos as JSON</span><span class="ln"> </span><span class="ln"><span class="kw">when someone POSTs</span> /api/todos</span><span class="ln">  the body must have a title</span><span class="ln">  add it to todos</span><span class="ln">  reply 201 with the new todo as JSON</span></pre>
@@ -157,7 +157,7 @@
             <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span><h3>English line</h3><code>add it to todos</code><p>You write the app in English.</p></li>
             <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Model</h3><p>Writes the code for each line, and every routine those lines call.</p></li>
             <li class="pn"><span class="pi cells" aria-hidden="true"><i style="--o:.9"></i><i style="--o:.4"></i><i style="--o:.7"></i><i style="--o:.3"></i><i style="--o:.6"></i><i style="--o:1"></i><i style="--o:.5"></i><i style="--o:.8"></i><i style="--o:.35"></i></span><h3>Bytes</h3><p>The shell checks everything the model writes.</p></li>
-            <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>Shell places and links</h3><p>It places the model's code, your text and your files into one executable. It never writes an instruction.</p></li>
+            <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>Shell places and links</h3><p>It places the model's code, your text and your files into one executable. It never chooses an instruction.</p></li>
             <li class="pn pe"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM15 2v5h5"/></svg></span><h3>One executable</h3><p>Page, API and database in one file.</p></li>
           </ol>
           <p class="muted reveal" style="margin-top:1.4rem">The same source and model always give the same bytes.</p>
@@ -167,8 +167,9 @@
       <section class="sec" id="why">
         <div class="wrap">
           <p class="eyebrow reveal">04 / WHY A MODEL</p>
-          <h2 class="reveal">No compiler. No runtime. Just a model.</h2>
-          <p class="muted reveal">Neno replaces grammar rules and runtime libraries with half a million learned parameters. English goes in; the program comes out.</p>
+          <h2 class="reveal">The model is the compiler.</h2>
+          <p class="muted reveal">No C. No LLVM. No interpreter. No VM.</p>
+          <p class="muted reveal">A model of about half a million parameters reads each line and writes the CPU instructions directly. Neno's own runtime is written in Neno and compiled by the same model.</p>
           <div class="vs reveal">
             <div class="vp old"><p class="vh">A normal compiler</p><div class="vb big">Grammar rules</div><div class="vb big">Runtime library</div></div>
             <div class="vx" aria-hidden="true">vs</div>
@@ -211,7 +212,7 @@
       <section class="sec" id="fast">
         <div class="wrap">
           <p class="eyebrow reveal">06 / SMALL AND FAST</p>
-          <h2 class="reveal">Small and fast.</h2>
+          <h2 class="reveal">1.3 MB on disk. 4.2 MB in memory.</h2>
           <div class="mt reveal">
             <div class="tile"><b>1.3<small> MB</small></b><span>Program size, database engine included</span><i class="meter" style="--v:13%" aria-hidden="true"><u></u></i></div>
             <div class="tile"><b>4.2<small> MB</small></b><span>Memory while running</span><i class="meter" style="--v:42%" aria-hidden="true"><u></u></i></div>
