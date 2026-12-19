@@ -7,6 +7,6 @@
 window.NENO_HOSTS = {
   server: 'https://neno-demos.agreeabledesert-b2caaf68.norwayeast.azurecontainerapps.io'
 };
-// Per demo: the path under the server (Caddy handle_path per demo). /chess is reserved for the Chess demo.
-window.NENO_APPS = { shortener: '/snip', todo: '/daily', petstore: '/paws', guestbook: '/guestbook', notes: '/jot', chess: '/chess' };
+// Per demo: the path under the server (Caddy handle_path per demo). /chess, /split and /poll are the Chess, Split and Poll demos.
+window.NENO_APPS = { shortener: '/snip', todo: '/daily', petstore: '/paws', guestbook: '/guestbook', notes: '/jot', chess: '/chess', split: '/split', poll: '/poll' };
 window.NENO_API = {};

@@ -94,7 +94,7 @@
     });
     return transport;
   }
-  var PROGRAMS = { chess: '/neno/run/chess.elf', shortener: '/neno/run/snip.elf', todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
+  var PROGRAMS = { split: '/neno/run/split.elf', poll: '/neno/run/poll.elf', chess: '/neno/run/chess.elf', shortener: '/neno/run/snip.elf', todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
   function viaPage(path, init) {
     init = init || {};
     var headers = [], h = new Headers(init.headers || {});

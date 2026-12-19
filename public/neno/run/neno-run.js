@@ -997,6 +997,8 @@
       var fd0 = this.nextFile++; this.openFiles.set(fd0, { name: null, data: data, len: data.length, pos: 0, flags: 0 }); return fd0;
     }
     if (p.charAt(0) === '/' || p.indexOf('..') >= 0) return -EACCES;
+    // Opening the work folder itself (".") works on Linux: the store plugin does it once to learn that the folder number -100 is right (sys.here).
+    if (p === '.' && (flags & 3) === 0) { var fdd = this.nextFile++; this.openFiles.set(fdd, { name: null, data: new Uint8Array(0), len: 0, pos: 0, flags: 0 }); return fdd; }
     var exists = Object.prototype.hasOwnProperty.call(this.files, p), acc = flags & 3;
     if (!exists) { if (!(flags & 64)) return -ENOENT; this.files[p] = new Uint8Array(0); exists = true; if (this.opts.onSync) this.opts.onSync(p, this.files[p]); }
     else if ((flags & 64) && (flags & 128)) return -17;
