@@ -11,8 +11,8 @@
   main { max-width: 480px; margin: 0 auto; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   p.sub { margin: 0 0 12px; color: #555555; font-size: 14px; }
-  #board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border: 2px solid #333333; user-select: none; }
-  .sq { display: flex; align-items: center; justify-content: center; font-size: min(8vw, 42px); cursor: pointer; position: relative; }
+  #board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; border: 2px solid #333333; user-select: none; }
+  .sq { display: flex; min-width: 0; min-height: 0; overflow: hidden; line-height: 1; align-items: center; justify-content: center; font-size: min(8vw, 42px); cursor: pointer; position: relative; }
   .light { background: #eeeed2; } .dark { background: #769656; }
   .sq.sel { background: #f6f669; } .sq.last { background: #bbcb44; } .sq.check { background: #e66; }
   .sq.target::after { content: ""; width: 26%; height: 26%; border-radius: 50%; background: rgba(0,0,0,.3); position: absolute; }
