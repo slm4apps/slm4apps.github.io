@@ -44,6 +44,23 @@ h3 { margin:0 0 .4rem; font-size:1.15rem; }
 .btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,90,31,.35); }
 .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line2); }
 .btn[aria-disabled="true"] { opacity:.45; pointer-events:none; }
+/* Demo cards: "Browser" is the bright button, "Server" is the quiet one and only appears when the switch above the list is on and the server answered. */
+.card .go { gap:.45rem; }
+.card .go .btn { padding:.4rem .95rem; font-size:.86rem; }
+.card .go .btn[hidden] { display:none; }
+.playwith { font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-right:.15rem; }
+.btn.btn-server { background:var(--chip); color:var(--muted); border:1px solid var(--line2); font-weight:500; }
+.btn.btn-server:hover { color:var(--text); box-shadow:none; }
+.srvswitch { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin:0 0 1.2rem; }
+.sw { display:inline-flex; align-items:center; gap:.6rem; cursor:pointer; font-weight:600; }
+.sw input { position:absolute; opacity:0; width:1px; height:1px; }
+.sw .track { width:2.6rem; height:1.45rem; border-radius:999px; background:var(--chip); border:1px solid var(--line2); position:relative; transition:background .2s; flex:none; }
+.sw .track::after { content:""; position:absolute; top:2px; left:2px; width:calc(1.45rem - 6px); height:calc(1.45rem - 6px); border-radius:50%; background:var(--muted); transition:transform .2s, background .2s; }
+.sw input:checked + .track { background:rgba(255,90,31,.25); }
+.sw input:checked + .track::after { transform:translateX(1.15rem); background:var(--accent); }
+.sw input:focus-visible + .track { outline:2px solid var(--accent); outline-offset:2px; }
+.sw input:disabled + .track { opacity:.6; }
+.srvnote { font-size:.85rem; color:var(--muted); }
 .actions { display:flex; flex-wrap:wrap; gap:.8rem; }
 .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:2.2rem 0 .6rem; }
 .stat { padding:1.1rem 1.2rem; border-radius:16px; border:1px solid var(--line2); background:linear-gradient(160deg,var(--card-a),var(--card-b)); }

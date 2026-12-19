@@ -17,42 +17,35 @@
     document.documentElement.classList.remove('js');
   }
 
-  // Availability of the live demos. demo-shim.js picks, per demo, the primary, the browser (the Neno program runs in the page) or the backup host.
-  var cfg = window.NENO_API || {};
+  // The demo cards. Nothing is asked from any server on load. Every card has a "Browser" button (the Neno program runs inside the page).
+  // The switch above the list ("Use the server", off by default) sends one request to the demo server when turned on, shows the waking note and waits
+  // (up to 70 s). When the server answers, each card gets a second, darker "Server" button. The demo page follows the button through ?run=browser|server.
   var cards = [].slice.call(document.querySelectorAll('[data-app]'));
   var note = document.getElementById('offline-note');
-  var pending = 0, live = 0;
-  function show(card, ok, mode) {
-    var pill = card.querySelector('.pill');
-    var btn = card.querySelector('[data-open]');
-    pill.setAttribute('data-state', ok ? 'live' : 'offline');
-    pill.textContent = ok ? (mode === 'browser' ? 'Runs in your browser' : 'Live now') : 'Demo offline';
-    if (btn) {
-      if (ok) {
-        var base = String(cfg[card.getAttribute('data-app')] || '').replace(/\/+$/, '');
-        btn.href = btn.getAttribute('data-self') === 'true' && mode !== 'browser' ? base + '/' : (btn.getAttribute('data-site') || '/neno/demos/' + card.getAttribute('data-app') + '/');
-        btn.removeAttribute('aria-disabled');
-      } else {
-        btn.setAttribute('aria-disabled', 'true');
-        btn.removeAttribute('href');
-      }
-    }
-    if (ok) live++;
-    if (--pending === 0 && note) note.hidden = live > 0;
-  }
-  // Wait for demo-shim.js to choose where each demo runs. A demo in the browser needs no probe: its server is a file in this site.
-  // Each card is settled as soon as its own demo has chosen a host, so a slow backup start does not hold up the other cards.
-  pending = cards.length;
   cards.forEach(function (card) {
     var app = card.getAttribute('data-app');
-    (window.nenoResolve ? window.nenoResolve(app) : Promise.resolve()).then(function () {
-      var mode = (window.NENO_MODE || {})[app];
-      if (mode === 'browser') { show(card, true, mode); return; }
-      var base = cfg[app];
-      if (!base || !window.nenoProbe) { show(card, false); return; }
-      window.nenoProbe(base).then(function (ok) { show(card, ok, mode); });
+    [].slice.call(card.querySelectorAll('[data-run]')).forEach(function (btn) {
+      btn.href = (btn.getAttribute('data-site') || '/neno/demos/' + app + '/') + '?run=' + btn.getAttribute('data-run');
+      btn.removeAttribute('aria-disabled');
     });
   });
+  if (note) note.hidden = true;
+  var sw = document.getElementById('use-server'), swNote = document.getElementById('server-note');
+  function say(t) { if (swNote) swNote.textContent = t; }
+  function showServer(on) { [].slice.call(document.querySelectorAll('[data-run="server"]')).forEach(function (b) { b.hidden = !on; }); }
+  if (sw) {
+    sw.checked = false;
+    sw.addEventListener('change', function () {
+      if (!sw.checked) { showServer(false); say('Off: every demo runs in your browser and nothing is sent to a server.'); return; }
+      sw.disabled = true;
+      say('Starting the server\u2026 this can take up to a minute.');
+      (window.nenoWakeServer ? window.nenoWakeServer() : Promise.resolve(false)).then(function (ok) {
+        sw.disabled = false;
+        if (ok) { showServer(true); say('On: pick Server on a card to use it. Browser still works.'); }
+        else { sw.checked = false; showServer(false); say('The server did not answer, so the demos keep running in your browser.'); }
+      });
+    });
+  }
 })();
 
 // Theme toggle: one icon button. It shows the other theme's icon and switches between Night and Day; the choice is kept in this browser.

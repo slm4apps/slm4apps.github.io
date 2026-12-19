@@ -1,9 +1,11 @@
 // Shared by the Neno page and by the demo copies. Reads config.js.
-// For each demo it picks where the Neno server runs: the primary first (its /status answers within 2 seconds), then the demo's fallback:
-// 'browser' (the real Neno program runs inside this page, see /neno/run/neno-run.js and /neno/sw.js) or 'backup' (the backup server).
-// window.nenoResolve(app) -> Promise of 'primary' | 'backup' | 'browser' | 'offline'; window.NENO_API[app] then holds the address to use.
+// Every demo runs in the browser (the real Neno program runs inside this page, see /neno/run/neno-run.js and /neno/sw.js) unless the demo page was
+// opened with ?run=server (the "Play with server" button). Then, and only then, the demo server is asked (waits up to 70 s, shows a note); any error
+// or timeout falls back to the browser. Nothing is requested from any server on load otherwise.
+// window.nenoResolve(app) -> Promise of 'server' | 'browser' | 'offline'; window.NENO_API[app] then holds the address to use.
 (function () {
-  var hosts = window.NENO_HOSTS || {}, apps = window.NENO_APPS || {}, first = window.NENO_FIRST || {}, fallback = window.NENO_FALLBACK || {};
+  var hosts = window.NENO_HOSTS || {}, apps = window.NENO_APPS || {};
+  var fellBack = window.NENO_FELLBACK = window.NENO_FELLBACK || {};
   var cfg = window.NENO_API = window.NENO_API || {};
   var mode = window.NENO_MODE = window.NENO_MODE || {};
   var BROWSER_PATH = '/neno/_run/';
@@ -22,23 +24,8 @@
       .catch(function () { clearTimeout(t); return false; });
   };
 
-  // The primary is asked once per page; its /status has to answer with CORS headers (an "offline" page does not count).
-  var primaryAnswer = null;
-  function primaryUp() {
-    if (primaryAnswer) return primaryAnswer;
-    primaryAnswer = new Promise(function (resolve) {
-      if (!hosts.primary) return resolve(false);
-      var ctl = new AbortController();
-      var t = setTimeout(function () { ctl.abort(); }, 2000);
-      fetch(clean(hosts.primary) + '/status', { cache: 'no-store', signal: ctl.signal })
-        // The answer is the per-demo state ({"apps":{"todo":"up"|"down",...}}): a demo marked down on the primary falls back.
-        .then(function (r) { clearTimeout(t); if (!r.ok) return resolve(false); return r.json().then(function (j) { resolve((j && j.apps) || {}); }, function () { resolve(false); }); })
-        .catch(function () { clearTimeout(t); resolve(false); });
-    });
-    return primaryAnswer;
-  }
-  // The backup scales to zero: the first request after a quiet time takes about 45 seconds. Wait up to 70 seconds, and say so on the page.
-  function wakeBackup(base) {
+  // The server scales to zero: the first request after a quiet time takes about 45 seconds. Wait up to 70 seconds, and say so on the page.
+  function wakeServer(base) {
     var ctl = new AbortController();
     var t = setTimeout(function () { ctl.abort(); }, 70000);
     var showNote = function () {
@@ -46,7 +33,7 @@
       var d = document.createElement('div');
       d.id = 'neno-waking'; d.setAttribute('role', 'status');
       d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;max-width:calc(100vw - 24px);padding:.45rem .8rem;border-radius:999px;background:#15130F;color:#F6F1E7;font:600 12px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';
-      d.textContent = 'Starting the backup server\u2026 this can take up to a minute the first time.';
+      d.textContent = 'Starting the server\u2026 this can take up to a minute. It runs in your browser if it does not answer.';
       document.body.appendChild(d);
     };
     if (document.body) showNote(); else document.addEventListener('DOMContentLoaded', showNote);
@@ -55,30 +42,31 @@
       .then(function () { clearTimeout(t); hide(); return true; })
       .catch(function () { clearTimeout(t); hide(); return false; });
   }
+  // For the switch on the Neno page: one request to the server, with the waking note. Resolves true when it answered.
+  window.nenoWakeServer = function () { return hosts.server ? wakeServer(clean(hosts.server)) : Promise.resolve(false); };
   function browserOk() { return typeof BigInt === 'function' && typeof Uint32Array === 'function' && typeof fetch === 'function'; }
   function use(app, m, base) { mode[app] = m; cfg[app] = base; return m; }
   var resolved = {};
+  var me0 = document.currentScript, page0 = me0 && me0.getAttribute('data-app');
+  var wantServer = /[?&]run=server(&|$)/.test(location.search);
   window.nenoResolve = function (app) {
     if (resolved[app]) return resolved[app];
     var viaBrowser = function () { return browserOk() ? use(app, 'browser', BROWSER_PATH + app) : use(app, 'offline', ''); };
-    var viaBackup = function () {
-      var bp = window.NENO_BACKUP_APPS || {};
-      var path = bp.hasOwnProperty(app) ? bp[app] : apps[app];
-      if (placeholder(hosts.backup) || path === undefined) return use(app, 'offline', '');
-      var base = clean(hosts.backup) + path;
-      return wakeBackup(base).then(function (ok) { return ok ? use(app, 'backup', base) : use(app, 'offline', ''); });
+    var viaServer = function () {
+      var path = apps[app];
+      if (!hosts.server || path === undefined) { fellBack[app] = true; return viaBrowser(); }
+      var base = clean(hosts.server) + path;
+      return wakeServer(base).then(function (ok) { if (ok) return use(app, 'server', base); fellBack[app] = true; return viaBrowser(); });
     };
-    var after = function () { return fallback[app] === 'backup' ? viaBackup() : viaBrowser(); };
-    resolved[app] = first[app] === 'browser' ? Promise.resolve(viaBrowser())
-      : primaryUp().then(function (up) { return up && up[app] === 'up' && apps[app] ? use(app, 'primary', clean(hosts.primary) + apps[app]) : after(); });
+    // Only the demo page opened with ?run=server contacts the server. The Neno page and every other page stay in the browser.
+    resolved[app] = Promise.resolve(wantServer && page0 === app ? viaServer() : viaBrowser());
     return resolved[app];
   };
   // all demos of the page that lists them
   window.nenoHostReady = Promise.resolve('none');
   var me = document.currentScript;
   var app = me && me.getAttribute('data-app');
-  var apps2 = Object.keys(first);
-  window.nenoHostReady = app ? window.nenoResolve(app) : Promise.all(apps2.map(window.nenoResolve)).then(function () { return 'all'; });
+  window.nenoHostReady = app ? window.nenoResolve(app) : Promise.resolve('none');
   if (!app) return;
 
   // ---- the program inside the page --------------------------------------------------------------------------------------------------------
@@ -106,7 +94,7 @@
     });
     return transport;
   }
-  var PROGRAMS = { todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
+  var PROGRAMS = { shortener: '/neno/run/snip.elf', todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
   function viaPage(path, init) {
     init = init || {};
     var headers = [], h = new Headers(init.headers || {});
@@ -136,7 +124,10 @@
     if (typeof input === 'string' && (input.indexOf('/api') === 0 || input.indexOf('/go/') === 0)) {
       return window.nenoHostReady.then(function () {
         if (mode[app] === 'browser') return browserFetch(input, init);
-        return realFetch(cfg[app] ? clean(cfg[app]) + input : input, init);
+        if (mode[app] !== 'server') return realFetch(cfg[app] ? clean(cfg[app]) + input : input, init);
+        // The server was chosen but fails: carry on in the browser.
+        var toBrowser = function () { use(app, 'browser', BROWSER_PATH + app); fellBack[app] = true; if (document.body) note(); return browserFetch(input, init); };
+        return realFetch(clean(cfg[app]) + input, init).then(function (r) { return r.status >= 502 && r.status <= 504 ? toBrowser() : r; }, toBrowser);
       });
     }
     return realFetch(input, init);
@@ -156,7 +147,7 @@
     var d = document.createElement('div');
     d.id = 'neno-here';
     d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99998;max-width:calc(100vw - 24px);padding:.45rem .8rem;border-radius:999px;background:#15130F;color:#F6F1E7;font:600 12px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';
-    d.innerHTML = 'This demo\u2019s Neno server runs in your browser. Data stays on this device. <a href="#" id="neno-reset" style="color:#FF5A1F">Reset</a> \u00b7 <a style="color:#FF5A1F" href="/neno/#demos">How</a>';
+    d.innerHTML = (fellBack[app] ? 'The server did not answer, so this demo runs in your browser. Data stays on this device. ' : 'This demo\u2019s Neno server runs in your browser. Data stays on this device. ') + '<a href="#" id="neno-reset" style="color:#FF5A1F">Reset</a> \u00b7 <a style="color:#FF5A1F" href="/neno/#demos">How</a>';
     document.body.appendChild(d);
     document.body.style.paddingBottom = 'calc(' + (getComputedStyle(document.body).paddingBottom || '0px') + ' + 3.5rem)';   // keep the last lines of the page clear of the note
     document.getElementById('neno-reset').addEventListener('click', function (e) { e.preventDefault(); window.nenoReset().then(function () { location.reload(); }); });
@@ -182,11 +173,9 @@
   }
   function check() {
     window.nenoHostReady.then(function (m) {
-      if ((m === 'primary' || m === 'backup') && cfg[app]) fixGoLinks(cfg[app]);
+      if (m === 'server' && cfg[app]) fixGoLinks(cfg[app]);
       if (m === 'offline') return banner();
       if (m === 'browser') return note();
-      if (m === 'backup') return;
-      return window.nenoProbe(cfg[app]).then(function (ok) { if (!ok) banner(); });
     });
   }
   if (document.body) check(); else document.addEventListener('DOMContentLoaded', check);

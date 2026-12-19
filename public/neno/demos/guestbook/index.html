@@ -116,7 +116,7 @@ when someone DELETEs /api/entries/:id
         document.getElementById('reset').addEventListener('click', function () { window.nenoReset().then(function () { location.reload(); }); });
         window.addEventListener('neno-served', function () { where.textContent = 'Answered here, in this page (' + (window.NENO_LAST.transport === 'sw' ? 'through a service worker' : 'inside the page') + ').'; });
         window.nenoHostReady.then(function (m) {
-          if (m !== 'browser') { where.textContent = 'This browser cannot run it (it needs BigInt and typed arrays).'; return; }
+          if (m === 'offline') { where.textContent = 'This browser cannot run it (it needs BigInt and typed arrays).'; return; }
           load();
         });
       })();

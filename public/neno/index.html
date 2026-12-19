@@ -117,42 +117,46 @@
         <div class="wrap">
           <p class="eyebrow reveal" id="apps">02 / APPS AND DEMOS</p>
           <h2 class="reveal">Five real apps. One file each.</h2>
-          <p class="muted reveal">Page, API and database in a single native program. Each demo is a real Neno server. Open one and use it.</p>
+          <p class="muted reveal">Page, API and database in a single native program. Each demo is a real Neno server. Play it in your browser, or switch the server on and play with that.</p>
+          <div class="srvswitch reveal">
+            <label class="sw"><input type="checkbox" id="use-server" role="switch"><span class="track" aria-hidden="true"></span><span class="lbl">Use the server</span></label>
+            <span class="srvnote" id="server-note" role="status">Off: every demo runs in your browser and nothing is sent to a server.</span>
+          </div>
           <div class="apps reveal">
             <div class="card app" data-app="shortener">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
               <span class="kind">URL shortener</span><h3>Snip</h3>
-              <span class="pill" data-state="checking">Checking</span>
+              <span class="pill" data-state="live">Runs in your browser</span>
               <ol class="wk"><li>Paste a long link</li><li>Get a short one</li><li>Open it and watch it redirect</li><li>See the hit counts</li></ol>
-              <div class="go"><a class="btn" data-open data-self="true" aria-disabled="true">Open Snip</a></div>
+              <div class="go"><span class="playwith">Play with</span><a class="btn" data-run="browser" data-site="/neno/demos/snip/" aria-disabled="true">Browser</a><a class="btn btn-server" data-run="server" hidden data-site="/neno/demos/snip/" aria-disabled="true">Server</a></div>
             </div>
             <div class="card app" data-app="todo">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/></svg>
               <span class="kind">To do list</span><h3>Daily</h3>
-              <span class="pill" data-state="checking">Checking</span>
+              <span class="pill" data-state="live">Runs in your browser</span>
               <ol class="wk"><li>Add a task</li><li>Tick it off</li><li>Edit its title</li><li>Delete it</li></ol>
-              <div class="go"><a class="btn" data-open data-site="/neno/demos/daily/" aria-disabled="true">Open Daily</a></div>
+              <div class="go"><span class="playwith">Play with</span><a class="btn" data-run="browser" data-site="/neno/demos/daily/" aria-disabled="true">Browser</a><a class="btn btn-server" data-run="server" hidden data-site="/neno/demos/daily/" aria-disabled="true">Server</a></div>
             </div>
             <div class="card app" data-app="petstore">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-5.5 3-5.5 5.5 0 2 1.6 2.5 3 2.5 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.4 0 3-.5 3-2.5C17.5 14 15 11 12 11z"/></svg>
               <span class="kind">Pet store</span><h3>Paws</h3>
-              <span class="pill" data-state="checking">Checking</span>
+              <span class="pill" data-state="live">Runs in your browser</span>
               <ol class="wk"><li>Browse the pets</li><li>Add or edit one</li><li>Place an order</li><li>Look the order up</li></ol>
-              <div class="go"><a class="btn" data-open data-site="/neno/demos/paws/" aria-disabled="true">Open Paws</a></div>
+              <div class="go"><span class="playwith">Play with</span><a class="btn" data-run="browser" data-site="/neno/demos/paws/" aria-disabled="true">Browser</a><a class="btn btn-server" data-run="server" hidden data-site="/neno/demos/paws/" aria-disabled="true">Server</a></div>
             </div>
             <div class="card app" data-app="guestbook">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>
               <span class="kind">Guestbook, runs in your browser</span><h3>Wall</h3>
-              <span class="pill" data-state="checking">Checking</span>
+              <span class="pill" data-state="live">Runs in your browser</span>
               <ol class="wk"><li>Sign the wall</li><li>See your entry at the top</li><li>Reload: it is still there</li><li>Delete it</li></ol>
-              <div class="go"><a class="btn" data-open data-site="/neno/demos/guestbook/" aria-disabled="true">Open Wall</a></div>
+              <div class="go"><span class="playwith">Play with</span><a class="btn" data-run="browser" data-site="/neno/demos/guestbook/" aria-disabled="true">Browser</a><a class="btn btn-server" data-run="server" hidden data-site="/neno/demos/guestbook/" aria-disabled="true">Server</a></div>
             </div>
             <div class="card app" data-app="notes">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M15.5 15v-1.5a2 2 0 0 1 4 0V15"/></svg>
               <span class="kind">Notes with login, runs in your browser</span><h3>Jot</h3>
-              <span class="pill" data-state="checking">Checking</span>
+              <span class="pill" data-state="live">Runs in your browser</span>
               <ol class="wk"><li>Sign up</li><li>Log in</li><li>Write a note</li><li>Read it back</li></ol>
-              <div class="go"><a class="btn" data-open data-site="/neno/demos/jot/" aria-disabled="true">Open Jot</a></div>
+              <div class="go"><span class="playwith">Play with</span><a class="btn" data-run="browser" data-site="/neno/demos/jot/" aria-disabled="true">Browser</a><a class="btn btn-server" data-run="server" hidden data-site="/neno/demos/jot/" aria-disabled="true">Server</a></div>
             </div>
           </div>
           <p class="note" id="offline-note"><strong>The live demo is offline right now.</strong> The walkthrough on each card shows what you would see. Come back later, or build the examples yourself, see <a href="#install">Install</a>.</p>
