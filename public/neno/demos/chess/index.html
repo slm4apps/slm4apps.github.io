@@ -76,6 +76,21 @@ let fen = START, legal = [], sel = null, last = [], busy = false, over = false, 
 function grid(f) {            // 8 rows of 8 characters, rank 8 first
   return f.split(" ")[0].split("/").map(r => r.replace(/\d/g, d => ".".repeat(+d)));
 }
+// The position after the player's move, drawn at once while the engine thinks (the server's answer replaces it).
+function shown(f, m) {
+  const g = grid(f).map(r => r.split("")), at = s => [7 - (+s[1] - 1), "abcdefgh".indexOf(s[0])];
+  const [fr, fc] = at(m.slice(0, 2)), [tr, tc] = at(m.slice(2, 4)), p = g[fr][fc];
+  if (p.toLowerCase() === "p" && fc !== tc && g[tr][tc] === ".") g[fr][tc] = ".";          // en passant
+  if (p.toLowerCase() === "k" && Math.abs(tc - fc) === 2) {                                  // castling: the rook too
+    const rc = tc > fc ? 7 : 0, nc = tc > fc ? tc - 1 : tc + 1; g[fr][nc] = g[fr][rc]; g[fr][rc] = ".";
+  }
+  let q = p;
+  if (p.toLowerCase() === "p" && (tr === 0 || tr === 7)) q = (m[4] || "q")[p === "P" ? "toUpperCase" : "toLowerCase"]();
+  g[tr][tc] = q; g[fr][fc] = ".";
+  const board = g.map(r => r.join("").replace(/\.+/g, d => d.length)).join("/");
+  const parts = f.split(" "); parts[0] = board; parts[1] = parts[1] === "w" ? "b" : "w";
+  return parts.join(" ");
+}
 function name(file, rank) { return "abcdefgh"[file] + (rank + 1); }
 
 const PIECE_NAME = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
@@ -122,10 +137,14 @@ async function loadLegal() {
 function say(text, check) { $("msg").textContent = text; $("msg").dataset.check = check ? "1" : ""; }
 
 async function play(move) {
-  busy = true; sel = null; say("The engine is thinking...");
-  const r = await post("/api/move", { fen, move, depth: +$("depth").value });
+  busy = true; sel = null;
+  const before = fen;
+  if (move) { fen = shown(before, move); last = [move.slice(0, 2), move.slice(2, 4)]; draw(); }
+  say("The engine is thinking...");
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // let the board paint first
+  const r = await post("/api/move", { fen: before, move, depth: +$("depth").value });
   busy = false;
-  if (!r.ok) { say(r.text); await loadLegal(); draw(); return; }
+  if (!r.ok) { fen = before; say(r.text); await loadLegal(); draw(); return; }
   const a = JSON.parse(r.text);
   fen = a.fen;
   last = [];
