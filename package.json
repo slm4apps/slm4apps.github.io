@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run docs:neno",
+    "docs:neno": "node scripts/build-neno-docs.mjs && node scripts/check-neno-docs.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
