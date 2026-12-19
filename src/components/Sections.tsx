@@ -319,7 +319,7 @@ function Family() {
           <div className="model-card empty">
             <span className="status">Planned</span>
             <b>Reels</b>
-            <span>Version control for 3D scenes and models. A scene is saved as how it was built: a small text file, one step per line, with the action sent to the app and the app's answer. Keep it in git, read a diff, replay it in your own copy of the app. Early code exists (a Blender add-on and a browser replayer); no command line or package yet.</span>
+            <span>Version control for 3D scenes and models. A scene is saved as how it was built: a small text file, one step per line, with the action sent to the app and the app's answer. Keep it in git, read a diff, replay it in your own copy of the app. Code: a Blender add-on and a browser replayer.</span>
             <em>Planned</em>
           </div>
         </Reveal>
@@ -335,7 +335,7 @@ const STEPS = [
   { h: 'Teach it one app', t: 'A small add-on file teaches the base model the tools of that app, and nothing else.' },
   { h: 'Let code do the exact work', t: 'The model plans in words. Code computes positions and sizes and makes each part, so the numbers are exact.' },
   { h: 'Check the result in the app', t: 'Every call runs in the real app, and a check reads the finished scene back and corrects it.' },
-  { h: 'Report it plainly', t: 'Results, limits and failures are written in the release notes, with how each was measured.' },
+  { h: 'Report the numbers', t: 'Results are written in the release notes, with how each was measured.' },
 ]
 
 function Timeline() {
@@ -350,7 +350,7 @@ function Timeline() {
           </motion.li>
         ))}
       </ol>
-      <p className="small">Details, limits and how each step was measured are in the <a href={RELEASE}>v0.1 release notes</a>.</p>
+      <p className="small">Details and how each step was measured are in the <a href={RELEASE}>v0.1 release notes</a>.</p>
     </Section>
   )
 }
