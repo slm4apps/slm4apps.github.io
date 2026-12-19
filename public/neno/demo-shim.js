@@ -31,7 +31,8 @@
       var ctl = new AbortController();
       var t = setTimeout(function () { ctl.abort(); }, 2000);
       fetch(clean(hosts.primary) + '/status', { cache: 'no-store', signal: ctl.signal })
-        .then(function (r) { clearTimeout(t); resolve(r.ok); })
+        // The answer is the per-demo state ({"apps":{"todo":"up"|"down",...}}): a demo marked down on the primary falls back.
+        .then(function (r) { clearTimeout(t); if (!r.ok) return resolve(false); return r.json().then(function (j) { resolve((j && j.apps) || {}); }, function () { resolve(false); }); })
         .catch(function () { clearTimeout(t); resolve(false); });
     });
     return primaryAnswer;
@@ -69,7 +70,7 @@
     };
     var after = function () { return fallback[app] === 'backup' ? viaBackup() : viaBrowser(); };
     resolved[app] = first[app] === 'browser' ? Promise.resolve(viaBrowser())
-      : primaryUp().then(function (up) { return up && apps[app] ? use(app, 'primary', clean(hosts.primary) + apps[app]) : after(); });
+      : primaryUp().then(function (up) { return up && up[app] === 'up' && apps[app] ? use(app, 'primary', clean(hosts.primary) + apps[app]) : after(); });
     return resolved[app];
   };
   // all demos of the page that lists them
