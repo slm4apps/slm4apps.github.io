@@ -17,20 +17,20 @@
     document.documentElement.classList.remove('js');
   }
 
-  // Availability probe for the live demos. Addresses come from /neno/config.js.
+  // Availability of the live demos. demo-shim.js picks, per demo, the primary, the browser (the Neno program runs in the page) or the backup host.
   var cfg = window.NENO_API || {};
   var cards = [].slice.call(document.querySelectorAll('[data-app]'));
   var note = document.getElementById('offline-note');
   var pending = 0, live = 0;
-  function show(card, ok) {
+  function show(card, ok, mode) {
     var pill = card.querySelector('.pill');
     var btn = card.querySelector('[data-open]');
     pill.setAttribute('data-state', ok ? 'live' : 'offline');
-    pill.textContent = ok ? 'Live now' : 'Demo offline';
+    pill.textContent = ok ? (mode === 'browser' ? 'Runs in your browser' : 'Live now') : 'Demo offline';
     if (btn) {
       if (ok) {
         var base = String(cfg[card.getAttribute('data-app')] || '').replace(/\/+$/, '');
-        btn.href = btn.getAttribute('data-self') === 'true' ? base + '/' : btn.getAttribute('data-site');
+        btn.href = btn.getAttribute('data-self') === 'true' && mode !== 'browser' ? base + '/' : (btn.getAttribute('data-site') || '/neno/demos/' + card.getAttribute('data-app') + '/');
         btn.removeAttribute('aria-disabled');
       } else {
         btn.setAttribute('aria-disabled', 'true');
@@ -40,11 +40,16 @@
     if (ok) live++;
     if (--pending === 0 && note) note.hidden = live > 0;
   }
-  cards.forEach(function (card) {
-    var base = cfg[card.getAttribute('data-app')];
-    pending++;
-    if (!base || !window.nenoProbe) { show(card, false); return; }
-    window.nenoProbe(base).then(function (ok) { show(card, ok); });
+  // Wait for demo-shim.js to choose where each demo runs. A demo in the browser needs no probe: its server is a file in this site.
+  (window.nenoHostReady || Promise.resolve()).then(function () {
+    cards.forEach(function (card) {
+      var app = card.getAttribute('data-app'), mode = (window.NENO_MODE || {})[app];
+      pending++;
+      if (mode === 'browser') { show(card, true, mode); return; }
+      var base = cfg[app];
+      if (!base || !window.nenoProbe) { show(card, false); return; }
+      window.nenoProbe(base).then(function (ok) { show(card, ok, mode); });
+    });
   });
 })();
 
