@@ -9,6 +9,9 @@
 (function (root) {
   'use strict';
   var DB = 'neno-run', STORE = 'files', machines = {}, chains = {}, counts = {};
+  // Settings of a demo program (see docs/settings.md). Jot: 10,000 password hashing rounds take about 4 billion machine instructions, about 40 seconds
+  // in a browser, so the in-browser Jot uses 100 rounds (a real deployment keeps the default).
+  var ENV = { notes: { NENO_PBKDF_ITERATIONS: '100' } };
 
   function openDb() {
     return new Promise(function (resolve, reject) {
@@ -40,7 +43,7 @@
       var elf = new Uint8Array(x[0]), stored = x[1];
       function make(files) {
         var m = new NenoRun.Machine(elf, {
-          files: files, fixedClock: false,
+          files: files, fixedClock: false, env: ENV[app] || {},
           onSync: function (name, bytes) { pending.push(saveStored(app, name, bytes)); }
         });
         m.start();

@@ -41,10 +41,12 @@
     if (--pending === 0 && note) note.hidden = live > 0;
   }
   // Wait for demo-shim.js to choose where each demo runs. A demo in the browser needs no probe: its server is a file in this site.
-  (window.nenoHostReady || Promise.resolve()).then(function () {
-    cards.forEach(function (card) {
-      var app = card.getAttribute('data-app'), mode = (window.NENO_MODE || {})[app];
-      pending++;
+  // Each card is settled as soon as its own demo has chosen a host, so a slow backup start does not hold up the other cards.
+  pending = cards.length;
+  cards.forEach(function (card) {
+    var app = card.getAttribute('data-app');
+    (window.nenoResolve ? window.nenoResolve(app) : Promise.resolve()).then(function () {
+      var mode = (window.NENO_MODE || {})[app];
       if (mode === 'browser') { show(card, true, mode); return; }
       var base = cfg[app];
       if (!base || !window.nenoProbe) { show(card, false); return; }
@@ -53,15 +55,24 @@
   });
 })();
 
-// Theme buttons: Night and Day. A second press on the chosen one goes back to the system setting.
+// Theme toggle: one icon button. It shows the other theme's icon and switches between Night and Day; the choice is kept in this browser.
 (function () {
-  var root = document.documentElement, btns = [].slice.call(document.querySelectorAll('[data-theme-set]'));
-  function show() { btns.forEach(function (b) { var on = root.dataset.theme === b.getAttribute('data-theme-set'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-  btns.forEach(function (b) { b.addEventListener('click', function () {
-    var t = b.getAttribute('data-theme-set');
-    if (root.dataset.theme === t) { delete root.dataset.theme; try { localStorage.removeItem('neno-theme'); } catch (e) {} }
-    else { root.dataset.theme = t; try { localStorage.setItem('neno-theme', t); } catch (e) {} }
+  var root = document.documentElement, btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function current() { return root.dataset.theme || (mq && mq.matches ? 'light' : 'dark'); }
+  function show() {
+    var dark = current() === 'dark';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? 'Night theme, switch to Day' : 'Day theme, switch to Night');
+    btn.title = dark ? 'Switch to Day' : 'Switch to Night';
+  }
+  btn.addEventListener('click', function () {
+    var t = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t;
+    try { localStorage.setItem('neno-theme', t); } catch (e) {}
     show();
-  }); });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', show);
   show();
 })();

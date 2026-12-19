@@ -45,7 +45,7 @@
       if (document.getElementById('neno-waking')) return;
       var d = document.createElement('div');
       d.id = 'neno-waking'; d.setAttribute('role', 'status');
-      d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:.6rem 1rem;background:#15130F;color:#F6F1E7;font:600 14px/1.4 system-ui,sans-serif;text-align:center;border-bottom:2px solid #FF5A1F';
+      d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;max-width:calc(100vw - 24px);padding:.45rem .8rem;border-radius:999px;background:#15130F;color:#F6F1E7;font:600 12px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';
       d.textContent = 'Starting the backup server\u2026 this can take up to a minute the first time.';
       document.body.appendChild(d);
     };
@@ -106,7 +106,7 @@
     });
     return transport;
   }
-  var PROGRAMS = { todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf' };
+  var PROGRAMS = { todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
   function viaPage(path, init) {
     init = init || {};
     var headers = [], h = new Headers(init.headers || {});
@@ -146,7 +146,7 @@
     var d = document.createElement('div');
     d.id = 'neno-offline';
     d.setAttribute('role', 'status');
-    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:.6rem 1rem;background:#15130F;color:#F6F1E7;font:600 14px/1.4 system-ui,sans-serif;text-align:center;border-bottom:2px solid #FF5A1F';
+    d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;max-width:calc(100vw - 24px);padding:.45rem .8rem;border-radius:999px;background:#15130F;color:#F6F1E7;font:600 12px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';
     d.innerHTML = text || 'The live demo is offline right now. This page needs its Neno server. <a style="color:#FF5A1F" href="/neno/#demos">Read the walkthrough</a>';
     document.body.appendChild(d);
   }

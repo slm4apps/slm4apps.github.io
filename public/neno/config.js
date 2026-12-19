@@ -10,8 +10,8 @@ window.NENO_HOSTS = {
 // Per demo: the path under the primary or backup host.
 window.NENO_APPS = { todo: '/todo', shortener: '/shortener', petstore: '/petstore' };
 // Per demo: what is tried first ('primary' or 'browser') and what comes after the primary ('browser' or 'backup').
-window.NENO_FIRST = { todo: 'primary', shortener: 'primary', petstore: 'primary', guestbook: 'browser' };
-window.NENO_FALLBACK = { todo: 'browser', petstore: 'browser', shortener: 'backup', guestbook: 'browser' };
+window.NENO_FIRST = { todo: 'primary', shortener: 'primary', petstore: 'primary', guestbook: 'browser', notes: 'browser' };
+window.NENO_FALLBACK = { todo: 'browser', petstore: 'browser', shortener: 'backup', guestbook: 'browser', notes: 'browser' };
 // Per demo: the path under the backup host, when it differs from NENO_APPS (Snip's backup serves /api and /go at its root).
 window.NENO_BACKUP_APPS = { shortener: '' };
 window.NENO_API = {};
