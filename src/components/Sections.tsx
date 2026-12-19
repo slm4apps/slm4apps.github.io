@@ -310,8 +310,8 @@ function Family() {
         <Reveal delay={0.25}>
           <a className="model-card live" href={SCENEBENCH_PAGE}>
             <span className="status">Open</span>
-            <b>SLM4Apps SceneBench 1.0</b>
-            <span>One yardstick for small models that build scenes with tools: 4,269 items in 10 areas, every score measured and shown with its set size. Items on GitHub and Hugging Face.</span>
+            <b>SceneBench 1.0</b>
+            <span>A test set for models that build and edit 3D scenes from plain English. Send each of 4,269 requests to your model, run its tool calls, and the grader checks the scene that comes out. Every score is measured and shown with its set size. Items on GitHub and Hugging Face.</span>
             <em>See the results</em>
           </a>
         </Reveal>

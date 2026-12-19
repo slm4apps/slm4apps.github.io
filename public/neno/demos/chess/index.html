@@ -7,18 +7,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess against a Neno engine</title>
 <style>
-  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f1ea; color: #222; }
+  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f1ea; color: #222222; }
   main { max-width: 480px; margin: 0 auto; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  p.sub { margin: 0 0 12px; color: #555; font-size: 14px; }
-  #board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border: 2px solid #333; user-select: none; }
+  p.sub { margin: 0 0 12px; color: #555555; font-size: 14px; }
+  #board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border: 2px solid #333333; user-select: none; }
   .sq { display: flex; align-items: center; justify-content: center; font-size: min(8vw, 42px); cursor: pointer; position: relative; }
   .light { background: #eeeed2; } .dark { background: #769656; }
   .sq.sel { background: #f6f669; } .sq.last { background: #bbcb44; } .sq.check { background: #e66; }
   .sq.target::after { content: ""; width: 26%; height: 26%; border-radius: 50%; background: rgba(0,0,0,.3); position: absolute; }
   .sq.target.occupied::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(0,0,0,.3); box-sizing: border-box; }
-  .w { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000; }
-  .b { color: #111; }
+  .w { color: #fff; text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 2px #000000; }
+  .b { color: #111111; }
   #bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
   #msg { min-height: 1.4em; margin: 8px 0; font-weight: 600; }
   button, select { font: inherit; padding: 4px 10px; }
