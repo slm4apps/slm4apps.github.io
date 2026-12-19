@@ -3,92 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FF5A1F" />
+    <meta name="theme-color" content="#f4511e" />
     <title>Jot, notes with login whose server runs in your browser (Neno)</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF5A1F'/%3E%3Cpath d='M10 8h9a2 2 0 0 1 2 2v14H12a2 2 0 0 1-2-2zM13 13h5M13 17h5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-    <style>
-      :root { --ink:#15130F; --paper:#F6F1E7; --card:#fff; --muted:#6d675c; --accent:#FF5A1F; --line:#e3dccd; }
-      @media (prefers-color-scheme: dark) { :root { --ink:#F6F1E7; --paper:#15130F; --card:#1f1c17; --muted:#b4ad9f; --line:#37322a; } }
-      * { box-sizing: border-box; }
-      body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-      main { max-width:42rem; margin:0 auto; padding:1.2rem 1rem 4rem; }
-      h1 { font-size:2rem; margin:.2rem 0 .2rem; letter-spacing:-.02em; }
-      h2 { font-size:1.15rem; margin:0 0 .6rem; }
-      .lead { color:var(--muted); margin:0 0 1rem; }
-      .here { border:2px solid var(--accent); border-radius:14px; padding:.9rem 1rem; background:var(--card); margin:0 0 1.2rem; }
-      .here strong { display:block; font-size:1.1rem; }
-      .here small { display:block; color:var(--muted); margin-top:.3rem; }
-      form { display:grid; gap:.6rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem; margin-bottom:1rem; }
-      label { font-weight:600; font-size:.9rem; }
-      input, textarea { width:100%; font:inherit; padding:.55rem .7rem; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink); }
-      button { font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:10px; padding:.6rem 1rem; background:var(--accent); color:#fff; }
-      button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
-      button.quiet { background:transparent; color:var(--muted); border:1px solid var(--line); padding:.2rem .6rem; font-weight:600; font-size:.8rem; }
-      .row { display:flex; flex-wrap:wrap; gap:.6rem; }
-      .err { color:#c0301a; min-height:1.4em; font-size:.9rem; margin:0; }
-      .bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
-      .bar span { font-weight:700; overflow-wrap:anywhere; }
-      ul { list-style:none; padding:0; margin:1.2rem 0; display:grid; gap:.7rem; }
-      li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.8rem 1rem; }
-      li .t { font-weight:700; overflow-wrap:anywhere; }
-      li p { margin:.3rem 0 .4rem; white-space:pre-wrap; overflow-wrap:anywhere; }
-      .empty { color:var(--muted); text-align:center; padding:1.2rem; }
-      .stat { font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:10px; padding:.5rem .7rem; margin-top:1rem; }
-      details { margin-top:1.2rem; } summary { cursor:pointer; font-weight:700; }
-      pre { overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.8rem; font-size:.85rem; }
-      a { color:var(--accent); }
-      [hidden] { display:none !important; }
-    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f4511e'/%3E%3Cpath d='M10 8h9a2 2 0 0 1 2 2v14H12a2 2 0 0 1-2-2zM13 13h5M13 17h5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <script src="/neno/config.js"></script>
     <script src="/neno/demo-shim.js" data-app="notes"></script>
+    <link rel="stylesheet" href="/neno/demos/_ui/ui.css" />
+    <script src="/neno/demos/_ui/ui.js"></script>
+    <style>
+      :root { --brand-300: #ff9d7a; --brand-500: #f4511e; --brand-600: #d6400f; --brand-rgb: 244 81 30; }
+      .ui-main { max-width: 34rem; }
+      /* signed out: one centred card with Log in and Sign up as two tabs */
+      .gate { margin-top: 1.5rem; }
+      .gate h2 { font-size: 1.5rem; letter-spacing: -.02em; margin: 0 0 .25rem; }
+      .gate .ui-lead { margin-bottom: 1.25rem; }
+      .gate .ui-seg { margin-bottom: 1.25rem; }
+      .gate form { display: grid; gap: .9rem; margin: 0; }
+      .who { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; }
+      .who span { font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; min-width: 0; }
+      #list { margin: 1.25rem 0 0; }
+      #list li { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface-strong); }
+      #list li.empty { background: none; border-style: dashed; text-align: center; color: var(--muted); padding: 1.5rem 1rem; }
+      #list .t { font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; }
+      #list p { margin: .3rem 0 .7rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+      #list .t:last-child { margin-bottom: .6rem; }
+      #list li:not(.empty) > .ui-btn { margin-top: .1rem; }
+      details { margin-top: auto; padding-top: 2rem; font-size: .85rem; color: var(--muted); }
+      summary { cursor: pointer; font-weight: 600; text-align: center; }
+      pre { overflow: auto; padding: .8rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--text); font: .8rem/1.5 var(--font-mono); }
+      .stat { font: 12px/1.5 var(--font-mono); padding: .5rem .7rem; border: 1px dashed var(--line); border-radius: .75rem; margin: .75rem 0; }
+      details .ui-btn { margin-bottom: .5rem; }
+    </style>
   </head>
   <body>
-    <main>
-      <h1>Jot</h1>
-      <p class="lead">Notes with a login. Sign up, log in, write a note, read it back. Each account sees only its own notes.</p>
-      <div class="here" data-neno-own-notice>
-        <strong>This server runs in your browser.</strong>
-        There is no server behind this page. The program that answers is a real Neno 0.2 server: a small Linux file, written as English lines (accounts with hashed passwords, signed login tokens, notes per owner) and built by the Neno model. This page runs it in JavaScript and hands it each request. The accounts and notes are kept on this device only. Password hashing uses 100 rounds here instead of the default 10,000 (setting NENO_PBKDF_ITERATIONS), so that it takes under a second in a browser.
-        <small id="where">Starting the server&hellip;</small>
-      </div>
+    <main class="ui-main">
+      <header class="ui-header">
+        <div class="ui-brand">
+          <span class="ui-logo"><svg viewBox="0 0 24 24"><path d="M7 4h8a2 2 0 0 1 2 2v14H9a2 2 0 0 1-2-2zM10 9h4M10 13h4"/></svg></span>
+          <h1 class="ui-title">Jot</h1>
+        </div>
+        <button class="ui-theme" data-ui-theme aria-label="Switch theme"></button>
+      </header>
+      <span id="where" hidden></span>
 
-      <section id="out">
-        <form id="fs" autocomplete="off">
-          <h2>Sign up</h2>
-          <div><label for="se">Email</label><input id="se" type="email" autocomplete="off" /></div>
-          <div><label for="sp">Password</label><input id="sp" type="password" autocomplete="new-password" /></div>
-          <p class="err" id="es" role="alert"></p>
-          <div><button type="submit">Sign up</button></div>
-        </form>
-        <form id="fl" autocomplete="off">
-          <h2>Log in</h2>
-          <div><label for="le">Email</label><input id="le" type="email" autocomplete="username" /></div>
-          <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" /></div>
-          <p class="err" id="el" role="alert"></p>
-          <div><button type="submit">Log in</button></div>
-        </form>
+      <section id="out" class="gate">
+        <div class="ui-card">
+          <p class="ui-lead">Private notes. Each account sees only its own.</p>
+          <div class="ui-seg" role="tablist" aria-label="Account">
+            <button type="button" role="tab" id="tab-l" aria-selected="true" aria-controls="fl">Log in</button>
+            <button type="button" role="tab" id="tab-s" aria-selected="false" aria-controls="fs">Sign up</button>
+          </div>
+          <form id="fl" autocomplete="off">
+            <div><label class="ui-label" for="le">Email</label><input class="ui-input" id="le" type="email" autocomplete="username" /></div>
+            <div><label class="ui-label" for="lp">Password</label><input class="ui-input" id="lp" type="password" autocomplete="current-password" /></div>
+            <p class="ui-err" id="el" role="alert"></p>
+            <button class="ui-btn block" type="submit">Log in</button>
+          </form>
+          <form id="fs" autocomplete="off" hidden>
+            <div><label class="ui-label" for="se">Email</label><input class="ui-input" id="se" type="email" autocomplete="off" /></div>
+            <div><label class="ui-label" for="sp">Password</label><input class="ui-input" id="sp" type="password" autocomplete="new-password" /></div>
+            <p class="ui-err" id="es" role="alert"></p>
+            <button class="ui-btn block" type="submit">Create account</button>
+          </form>
+        </div>
       </section>
 
       <section id="in" hidden>
-        <div class="bar"><span id="who"></span><button class="ghost" id="logout" type="button">Log out</button></div>
-        <form id="fn" autocomplete="off">
-          <h2>Write a note</h2>
-          <div><label for="nt">Title</label><input id="nt" maxlength="80" /></div>
-          <div><label for="nx">Text</label><textarea id="nx" rows="3" maxlength="600"></textarea></div>
-          <p class="err" id="en" role="alert"></p>
-          <div><button type="submit">Save note</button></div>
+        <div class="ui-card flat who"><span id="who"></span><button class="ui-btn ghost small" id="logout" type="button">Log out</button></div>
+        <form id="fn" class="ui-card" autocomplete="off">
+          <h2>New note</h2>
+          <div class="ui-stack">
+            <div><label class="ui-label" for="nt">Title</label><input class="ui-input" id="nt" maxlength="80" /></div>
+            <div><label class="ui-label" for="nx">Text</label><textarea class="ui-input" id="nx" rows="3" maxlength="600"></textarea></div>
+            <p class="ui-err" id="en" role="alert"></p>
+            <div><button class="ui-btn" type="submit">Save note</button></div>
+          </div>
         </form>
-        <ul id="list" aria-live="polite"></ul>
+        <ul id="list" class="ui-list" aria-live="polite"></ul>
       </section>
 
-      <p><button class="quiet" id="reset" type="button">Forget everything on this device</button></p>
-      <div class="stat" id="stat">No request yet.</div>
-      <details>
-        <summary>The whole server, in English</summary>
-        <pre id="src">Loading&hellip;</pre>
-        <p>Build it yourself: <code>neno build jot.neno --target linux-arm64</code>. The file <code>/neno/run/jot.elf</code> on this site is that build. <a href="jot.neno">jot.neno</a></p>
-      </details>
-      <p><a href="/neno/#demos">Back to the Neno demos</a></p>
+      <!-- Kept for the page script (request line, reset, server source); not shown. The shim's note at the bottom has Reset and How. -->
+      <div hidden><div id="stat"></div><button id="reset" type="button"></button><pre id="src">Loading&hellip;</pre></div>
     </main>
     <script>
       (function () {
@@ -120,7 +115,7 @@
           if (!items.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'No notes yet. Write the first one above.'; list.appendChild(e); return; }
           items.forEach(function (it) {
             var li = document.createElement('li'), t = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
-            t.className = 't'; t.textContent = it.title; p.textContent = it.text || ''; b.className = 'quiet'; b.type = 'button'; b.textContent = 'Delete';
+            t.className = 't'; t.textContent = it.title; p.textContent = it.text || ''; b.className = 'ui-btn ghost small'; b.type = 'button'; b.textContent = 'Delete';
             b.addEventListener('click', function () { api('DELETE', '/notes/' + it.id).then(load); });
             li.appendChild(t); if (it.text) li.appendChild(p); li.appendChild(b); list.appendChild(li);
           });
@@ -161,6 +156,13 @@
             return r.text().then(function (m) { $('en').textContent = 'The Neno server says: ' + m; });
           });
         });
+
+        function tab(signup) {
+          $('fl').hidden = signup; $('fs').hidden = !signup;
+          $('tab-l').setAttribute('aria-selected', String(!signup)); $('tab-s').setAttribute('aria-selected', String(signup));
+        }
+        $('tab-l').addEventListener('click', function () { tab(false); });
+        $('tab-s').addEventListener('click', function () { tab(true); });
         $('logout').addEventListener('click', function () { setToken('', ''); });
         $('reset').addEventListener('click', function () { try { sessionStorage.clear(); } catch (e) {} window.nenoReset().then(function () { location.reload(); }); });
         window.addEventListener('neno-served', function () { $('where').textContent = 'Answered here, in this page (' + (window.NENO_LAST.transport === 'sw' ? 'through a service worker' : 'inside the page') + ').'; });

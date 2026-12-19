@@ -1,75 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<script src="/neno/config.js"></script>
-<script src="/neno/demo-shim.js" data-app="split"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10b981">
 <title>Split, a bill splitter served by Neno</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2310b981'/%3E%3Cpath d='M9 16h14M16 9.5v.01M16 22.5v.01' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="/neno/config.js"></script>
+<script src="/neno/demo-shim.js" data-app="split"></script>
+<link rel="stylesheet" href="/neno/demos/_ui/ui.css">
+<script src="/neno/demos/_ui/ui.js"></script>
 <style>
-  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f1ea; color: #222222; }
-  main { max-width: 480px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  h2 { font-size: 15px; margin: 20px 0 8px; }
-  p.sub { margin: 0 0 12px; color: #555555; font-size: 14px; }
-  label { display: block; font-size: 13px; color: #555555; margin: 0 0 3px; }
-  input { font: inherit; padding: 6px 8px; border: 1px solid #aaa; border-radius: 4px; background: #fff; color: #222222; box-sizing: border-box; min-width: 0; }
-  button { font: inherit; padding: 6px 12px; cursor: pointer; }
-  button.main { background: #769656; color: #fff; border: 1px solid #5d7a43; border-radius: 4px; font-weight: 600; }
-  .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
-  .row > div { flex: 1; }
-  .row input { width: 100%; }
-  .person { display: flex; gap: 8px; margin-bottom: 6px; }
+  :root { --brand-300: #6ee7b7; --brand-500: #10b981; --brand-600: #059669; --brand-rgb: 16 185 129; }
+  .person { display: flex; gap: .5rem; margin-bottom: .5rem; }
   .person .nm { flex: 1; }
-  .person .sh { width: 64px; }
-  .person .x { padding: 6px 10px; }
+  .person .sh { width: 4.5rem; text-align: center; }
   .hide-shares .sh { display: none; }
-  #msg { min-height: 1.4em; margin: 8px 0; font-weight: 600; }
-  #msg.bad { color: #b3261e; }
-  #result { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 10px 12px; margin-top: 12px; }
-  table { width: 100%; border-collapse: collapse; }
-  td { padding: 4px 0; border-bottom: 1px solid #eee; }
-  td.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-  tr.sum td { border-bottom: 0; color: #555555; font-size: 14px; }
-  tr.grand td { border-top: 2px solid #333333; border-bottom: 0; font-weight: 700; }
-  .code { font-family: ui-monospace, monospace; background: #eeeed2; padding: 1px 6px; border-radius: 3px; }
-  #saved button { display: block; width: 100%; text-align: left; margin-bottom: 6px; background: #fff; border: 1px solid #ccc; border-radius: 4px; }
-  #saved small { color: #666666; }
-  .empty { color: #777777; font-size: 14px; }
+  .check { display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; font-size: .85rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--brand-500); }
+  #result table { width: 100%; border-collapse: collapse; }
+  #result td { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  #result td.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  #result tr.sum td { border-bottom: 0; padding: .2rem 0; color: var(--muted); font-size: .9rem; }
+  #result tr.grand td { border-top: 2px solid var(--brand-500); border-bottom: 0; padding-top: .7rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+  #result p { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; color: var(--muted); font-size: .9rem; }
+  .code { font-family: var(--font-mono); font-weight: 700; color: var(--text); background: rgb(var(--brand-rgb) / .14); padding: .15rem .6rem; border-radius: .6rem; }
+  #saved button { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; }
+  #saved strong { font-family: var(--font-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  #saved small { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+  .empty { color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Split, a bill splitter</h1>
-  <p class="sub">The sums are done by a Neno program, in whole cents: the parts always add up to the total.</p>
-  <div class="row">
-    <div><label for="total">Bill total</label><input id="total" inputmode="decimal" placeholder="84.50" autocomplete="off"></div>
-    <div><label for="tip">Tip percent</label><input id="tip" inputmode="decimal" value="15" autocomplete="off"></div>
+<main class="ui-main">
+  <header class="ui-header">
+    <div class="ui-brand">
+      <span class="ui-logo"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 6.5v.01M12 17.5v.01"/></svg></span>
+      <h1 class="ui-title">Split</h1>
+    </div>
+    <button class="ui-theme" data-ui-theme aria-label="Switch theme"></button>
+  </header>
+  <p class="ui-lead">Split a bill and the tip. The sums are done in whole cents by a Neno program, so the parts always add up.</p>
+
+  <div class="ui-card">
+    <div class="ui-row end" style="margin-bottom:1rem">
+      <div class="grow"><label class="ui-label" for="total">Bill total</label><input class="ui-input" id="total" inputmode="decimal" placeholder="84.50" autocomplete="off"></div>
+      <div class="grow"><label class="ui-label" for="tip">Tip percent</label><input class="ui-input" id="tip" inputmode="decimal" value="15" autocomplete="off"></div>
+    </div>
+    <span class="ui-label">People</span>
+    <div id="people"></div>
+    <div class="ui-row" style="margin:.75rem 0 1.25rem">
+      <button class="ui-btn ghost small" id="add">Add person</button>
+      <label class="check"><input type="checkbox" id="custom"> Custom shares</label>
+    </div>
+    <button class="ui-btn block" id="go">Split it</button>
+    <div id="msg" class="ui-msg" role="status"></div>
   </div>
-  <div id="people"></div>
-  <div class="row">
-    <button id="add">Add person</button>
-    <label style="margin:0 0 0 auto"><input type="checkbox" id="custom"> Custom shares</label>
+  <div id="result" class="ui-card" hidden></div>
+
+  <div class="ui-card flat">
+    <h2>Your saved splits</h2>
+    <div id="saved"></div>
   </div>
-  <button class="main" id="go">Split it</button>
-  <div id="msg"></div>
-  <div id="result" hidden></div>
-  <h2>Your saved splits</h2>
-  <div id="saved"></div>
-  <h2>Open a split by its code</h2>
-  <div class="row"><div><input id="open" placeholder="code" autocomplete="off"></div><button id="openbtn">Open</button></div>
+  <div class="ui-card flat">
+    <h2>Open a split by its code</h2>
+    <div class="ui-row"><div class="grow"><input class="ui-input" id="open" placeholder="code" autocomplete="off" aria-label="Code"></div><button class="ui-btn ghost" id="openbtn">Open</button></div>
+  </div>
+  <footer class="ui-footer"></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const KEY = "neno.split.saved";
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function say(text, bad) { $("msg").textContent = text; $("msg").className = bad ? "bad" : ""; }
+function say(text, bad) { $("msg").textContent = text; $("msg").className = "ui-msg" + (bad ? " bad" : ""); }
 
 function addPerson(name, share) {
   const p = el("div", "person");
-  const n = el("input", "nm"); n.placeholder = "Name"; n.value = name || ""; n.maxLength = 30; n.setAttribute("aria-label", "Name");
-  const s = el("input", "sh"); s.inputMode = "numeric"; s.value = share || "1"; s.setAttribute("aria-label", "Share");
-  const x = el("button", "x", "\u00d7"); x.title = "Remove"; x.setAttribute("aria-label", "Remove");
+  const n = el("input", "nm ui-input"); n.placeholder = "Name"; n.value = name || ""; n.maxLength = 30; n.setAttribute("aria-label", "Name");
+  const s = el("input", "sh ui-input"); s.inputMode = "numeric"; s.value = share || "1"; s.setAttribute("aria-label", "Share");
+  const x = el("button", "x ui-btn ghost icon", "\u00d7"); x.title = "Remove"; x.setAttribute("aria-label", "Remove");
   x.onclick = () => { if ($("people").children.length > 1) p.remove(); };
   p.append(n, s, x);
   $("people").append(p);
@@ -103,7 +112,7 @@ function show(s) {
   t.append(body); box.append(t);
   const link = new URL(location.href); link.searchParams.set("code", s.code);
   const p = el("p"); p.append("Code ", el("span", "code", s.code), " ");
-  const copy = el("button", "", "Copy link");
+  const copy = el("button", "ui-btn ghost small", "Copy link");
   copy.onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(link.href).then(() => say("Link copied."), () => say(link.href)); else say(link.href); };
   p.append(copy); box.append(p);
 }
@@ -118,9 +127,9 @@ function remember(s) {
 function drawSaved() {
   const box = $("saved"); box.textContent = "";
   const list = saved();
-  if (!list.length) { box.append(el("div", "empty", "Nothing saved yet.")); return; }
+  if (!list.length) { box.append(el("div", "ui-empty", "Nothing saved yet.")); return; }
   list.forEach(x => {
-    const b = el("button"); b.append(el("strong", "", x.grand), "  ", el("small", "", x.names.replace(/,\s*/g, ", ") + "  \u00b7  " + x.code));
+    const b = el("button", "ui-item"); b.append(el("strong", "", x.grand), "  ", el("small", "", x.names.replace(/,\s*/g, ", ") + "  \u00b7  " + x.code));
     b.onclick = () => load(x.code);
     box.append(b);
   });

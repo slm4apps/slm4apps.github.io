@@ -1,66 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<script src="/neno/config.js"></script>
-<script src="/neno/demo-shim.js" data-app="poll"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b82f6">
 <title>Poll, live voting served by Neno</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b82f6'/%3E%3Cpath d='M10 22v-6M16 22V10M22 22v-9' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="/neno/config.js"></script>
+<script src="/neno/demo-shim.js" data-app="poll"></script>
+<link rel="stylesheet" href="/neno/demos/_ui/ui.css">
+<script src="/neno/demos/_ui/ui.js"></script>
 <style>
-  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f1ea; color: #222222; }
-  main { max-width: 480px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  h2 { font-size: 15px; margin: 20px 0 8px; }
-  p.sub { margin: 0 0 12px; color: #555555; font-size: 14px; }
-  label { display: block; font-size: 13px; color: #555555; margin: 0 0 3px; }
-  input { font: inherit; padding: 6px 8px; border: 1px solid #aaa; border-radius: 4px; background: #fff; color: #222222; box-sizing: border-box; width: 100%; min-width: 0; }
-  button { font: inherit; padding: 6px 12px; cursor: pointer; }
-  button.main { background: #769656; color: #fff; border: 1px solid #5d7a43; border-radius: 4px; font-weight: 600; }
-  .opt { display: flex; gap: 8px; margin-bottom: 6px; }
-  .bar { display: block; position: relative; width: 100%; text-align: left; margin-bottom: 8px; padding: 0; border: 1px solid #aaa; border-radius: 4px; background: #fff; overflow: hidden; min-height: 40px; }
-  .bar .fill { position: absolute; inset: 0 auto 0 0; background: #bbcb44; transition: width .4s; }
-  .bar .txt { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 9px 10px; }
-  .bar.mine { border: 2px solid #5d7a43; }
-  .bar:disabled { cursor: default; color: #222222; }
-  #msg { min-height: 1.4em; margin: 8px 0; font-weight: 600; }
-  #msg.bad { color: #b3261e; }
-  #state { color: #555555; font-size: 14px; margin: 4px 0 10px; }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #eeeed2; font-size: 13px; }
-  .pill.closed { background: #e66; color: #fff; }
-  .link { display: flex; gap: 8px; margin: 12px 0; }
-  .recent button { display: block; width: 100%; text-align: left; margin-bottom: 6px; background: #fff; border: 1px solid #ccc; border-radius: 4px; }
-  .empty { color: #777777; font-size: 14px; }
+  :root { --brand-300: #93c5fd; --brand-500: #3b82f6; --brand-600: #2563eb; --brand-rgb: 59 130 246; }
+  .opt { display: flex; gap: .5rem; margin-bottom: .5rem; }
+  .opt .ui-input { flex: 1; }
+  .bar { position: relative; display: block; width: 100%; min-height: 3.1rem; margin: 0 0 .6rem; padding: 0; text-align: left; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface-strong); color: var(--text); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .bar:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgb(var(--brand-rgb) / .38), rgb(var(--brand-rgb) / .16)); transition: width .5s cubic-bezier(.34, 1.2, .5, 1); }
+  .bar .txt { position: relative; display: flex; justify-content: space-between; gap: .75rem; padding: .85rem 1rem; font-weight: 600; font-size: .95rem; }
+  .bar .txt span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .bar.mine { border: 2px solid var(--brand-500); }
+  .bar:disabled { cursor: default; color: var(--text); }
+  #state { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+  .pill { display: inline-flex; padding: .15rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; background: rgb(18 165 121 / .15); color: var(--ok); }
+  .pill.closed { background: rgb(214 51 108 / .14); color: var(--danger); }
+  #question { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .link { display: flex; gap: .5rem; margin: 1rem 0; }
+  .link input { flex: 1; font-size: .85rem; }
+  .recent button { margin-bottom: .5rem; font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; }
+  .empty { color: var(--muted); font-size: .9rem; }
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Poll, live voting</h1>
-  <p class="sub">Make a poll, share the link, and watch the votes arrive. A Neno program counts them.</p>
+<main class="ui-main">
+  <header class="ui-header">
+    <div class="ui-brand">
+      <span class="ui-logo"><svg viewBox="0 0 24 24"><path d="M7 18v-6M12 18V6M17 18v-9"/></svg></span>
+      <h1 class="ui-title">Poll</h1>
+    </div>
+    <button class="ui-theme" data-ui-theme aria-label="Switch theme"></button>
+  </header>
+  <p class="ui-lead">Make a poll, share the link, watch the votes arrive. A Neno program counts them.</p>
 
   <section id="make">
-    <label for="q">Question</label>
-    <input id="q" maxlength="140" placeholder="Tea or coffee?" autocomplete="off">
-    <h2>Options (2 to 6)</h2>
-    <div id="opts"></div>
-    <p><button id="addopt">Add option</button></p>
-    <button class="main" id="create">Create poll</button>
-    <h2>Your polls</h2>
-    <div id="recent" class="recent"></div>
+    <div class="ui-card">
+      <label class="ui-label" for="q">Question</label>
+      <input class="ui-input" id="q" maxlength="140" placeholder="Tea or coffee?" autocomplete="off">
+      <h2 class="ui-h2" style="margin-top:1.25rem">Options (2 to 6)</h2>
+      <div id="opts"></div>
+      <div class="ui-row" style="margin-top:.75rem">
+        <button class="ui-btn ghost small" id="addopt">Add option</button>
+        <span class="grow" style="flex:1"></span>
+        <button class="ui-btn" id="create">Create poll</button>
+      </div>
+    </div>
+    <div class="ui-card flat">
+      <h2>Your polls</h2>
+      <div id="recent" class="recent"></div>
+    </div>
   </section>
 
   <section id="view" hidden>
-    <h2 id="question" style="font-size:18px;margin-top:0"></h2>
-    <div id="state"></div>
-    <div id="bars"></div>
-    <div class="link"><input id="share" readonly aria-label="Link to this poll"><button id="copy">Copy</button></div>
-    <p><button id="close" hidden>Close poll</button> <button id="again">New poll</button></p>
+    <div class="ui-card">
+      <h2 id="question"></h2>
+      <div id="state"></div>
+      <div id="bars"></div>
+      <div class="link"><input class="ui-input" id="share" readonly aria-label="Link to this poll"><button class="ui-btn ghost" id="copy">Copy</button></div>
+      <div class="actions"><button class="ui-btn ghost" id="close" hidden>Close poll</button> <button class="ui-btn ghost" id="again">New poll</button></div>
+    </div>
   </section>
-  <div id="msg"></div>
+  <div id="msg" class="ui-msg" role="status"></div>
+  <footer class="ui-footer"></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function say(text, bad) { $("msg").textContent = text; $("msg").className = bad ? "bad" : ""; }
+function say(text, bad) { $("msg").textContent = text; $("msg").className = "ui-msg" + (bad ? " bad" : ""); }
 function store(k, v) { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }
 function token() { let t = store("neno.poll.voter"); if (!t) { t = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join(""); store("neno.poll.voter", t); } return t; }
 
@@ -68,8 +84,8 @@ let code = null, timer = null, mineChoice = null, poll = null;
 
 function addOpt(v) {
   if ($("opts").children.length >= 6) return;
-  const row = el("div", "opt"), i = el("input"); i.maxLength = 40; i.value = v || ""; i.placeholder = "Option " + ($("opts").children.length + 1); i.setAttribute("aria-label", "Option");
-  const x = el("button", "", "\u00d7"); x.title = "Remove"; x.setAttribute("aria-label", "Remove option");
+  const row = el("div", "opt"), i = el("input", "ui-input"); i.maxLength = 40; i.value = v || ""; i.placeholder = "Option " + ($("opts").children.length + 1); i.setAttribute("aria-label", "Option");
+  const x = el("button", "ui-btn ghost icon", "\u00d7"); x.title = "Remove"; x.setAttribute("aria-label", "Remove option");
   x.onclick = () => { if ($("opts").children.length > 2) row.remove(); };
   row.append(i, x); $("opts").append(row);
 }
@@ -90,8 +106,8 @@ function remember(p) {
 function drawRecent() {
   const box = $("recent"); box.textContent = "";
   const list = recent();
-  if (!list.length) { box.append(el("div", "empty", "No polls yet.")); return; }
-  list.forEach(x => { const b = el("button", "", x.question); b.onclick = () => open(x.code); box.append(b); });
+  if (!list.length) { box.append(el("div", "ui-empty", "No polls yet. Make one above.")); return; }
+  list.forEach(x => { const b = el("button", "ui-item", x.question); b.onclick = () => open(x.code); box.append(b); });
 }
 
 function draw(p) {

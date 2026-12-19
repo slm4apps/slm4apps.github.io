@@ -1,44 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<script src="/neno/config.js"></script>
-<script src="/neno/demo-shim.js" data-app="chess"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97706">
 <title>Chess against a Neno engine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d97706'/%3E%3Ccircle cx='16' cy='10.5' r='4' fill='white'/%3E%3Cpath d='M12.5 24h7M13.5 24c0-5 1.2-6 1.2-9M18.5 24c0-5-1.2-6-1.2-9M11.5 17h9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="/neno/config.js"></script>
+<script src="/neno/demo-shim.js" data-app="chess"></script>
+<link rel="stylesheet" href="/neno/demos/_ui/ui.css">
+<script src="/neno/demos/_ui/ui.js"></script>
 <style>
-  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f1ea; color: #222222; }
-  main { max-width: 480px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  p.sub { margin: 0 0 12px; color: #555555; font-size: 14px; }
-  #board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; border: 2px solid #333333; user-select: none; }
-  .sq { display: flex; min-width: 0; min-height: 0; overflow: hidden; line-height: 1; align-items: center; justify-content: center; font-size: min(8vw, 42px); cursor: pointer; position: relative; }
-  .light { background: #eeeed2; } .dark { background: #769656; }
-  .sq.sel { background: #f6f669; } .sq.last { background: #bbcb44; } .sq.check { background: #e66; }
-  .sq.target::after { content: ""; width: 26%; height: 26%; border-radius: 50%; background: rgba(0,0,0,.3); position: absolute; }
-  .sq.target.occupied::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(0,0,0,.3); box-sizing: border-box; }
-  .w { color: #fff; text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 2px #000000; }
-  .b { color: #111111; }
-  #bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
-  #msg { min-height: 1.4em; margin: 8px 0; font-weight: 600; }
-  button, select { font: inherit; padding: 4px 10px; }
+  :root { --brand-300: #fcd34d; --brand-500: #d97706; --brand-600: #b45309; --brand-rgb: 217 119 6; }
+  .ui-main { max-width: 38rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; padding: 1rem; }
+  .controls .field { flex: 1 1 7rem; min-width: 0; }
+  .controls .ui-btn { flex: 1 1 100%; }
+  @media (min-width: 520px) { .controls .ui-btn { flex: 0 0 auto; } }
+
+  /* The board is drawn flat from above and squashed to 82 percent of its width, the pieces stand on it as upright renders,
+     so it reads as 2.5D. Every square is exactly the same size and nothing here depends on what is on the board. */
+  .frame { --sq: 12.5cqw; container-type: inline-size; position: relative; padding: 7.5% 4.4% 5.2%; margin: 0 0 1.4rem; border-radius: 1.25rem;
+    background: linear-gradient(145deg, #7a4f2c, #4d311b 60%, #3f2815); box-shadow: 0 .4rem 0 #2c1b0e, 0 1.2rem 2rem -.4rem rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .18); }
+  .bd { position: relative; }
+  #board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    background: #8fb08a url(vendor/staunton/board.webp) 0 0 / 100% 100% no-repeat; border-radius: 3px; box-shadow: 0 0 0 2px rgb(0 0 0 / .35), 0 0 .9rem rgb(0 0 0 / .4); }
+  .sq { position: relative; aspect-ratio: 100 / 82; min-width: 0; cursor: pointer; }
+  .sq.occ::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 6%; height: 34%; border-radius: 50%; background: radial-gradient(ellipse at center, rgb(0 0 0 / .3), rgb(0 0 0 / 0) 70%); }
+  .sq.sel { background: rgb(255 214 64 / .55); box-shadow: inset 0 0 0 2px rgb(255 240 150 / .9); }
+  .sq.last { background: rgb(255 214 64 / .38); }
+  .sq.check { background: radial-gradient(circle at 50% 60%, rgb(255 40 40 / .85), rgb(255 40 40 / .25) 70%); }
+  .sq.target::after { content: ""; position: absolute; left: 50%; top: 52%; width: 28%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.78); border-radius: 50%; background: rgb(20 20 20 / .42); box-shadow: 0 0 0 2px rgb(255 255 255 / .35); z-index: 1; }
+  .sq.target.occupied::after { width: 92%; top: 50%; background: none; border: 4px solid rgb(220 40 40 / .7); box-shadow: none; }
+  .pc { position: absolute; left: 4%; bottom: 8%; width: 92%; height: auto; z-index: 2; filter: drop-shadow(0 .1rem .08rem rgb(0 0 0 / .35)); transition: transform .12s; }
+  .sq.sel .pc { transform: translateY(-9%); }
+  #board::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 3px; background: linear-gradient(180deg, rgb(255 255 255 / .1), rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .1)); }
+  #board { position: relative; }
+  #files, #ranks { position: absolute; display: flex; font: 700 clamp(.6rem, 2.6cqw, .8rem)/1 var(--font-sans); color: rgb(255 236 200 / .8); pointer-events: none; }
+  #files { left: 0; right: 0; top: 100%; padding-top: 1.4cqw; }
+  #files span { flex: 1; text-align: center; }
+  #ranks { top: 0; bottom: 0; right: 100%; flex-direction: column; padding-right: 1.3cqw; }
+  #ranks span { flex: 1; display: flex; align-items: center; }
+  #msg { margin: 0 0 1rem; padding: .8rem 1rem; text-align: center; font-weight: 600; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); min-height: 3rem; color: var(--text); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  #msg[data-check="1"] { color: var(--danger); }
+  .credit { font-size: .75rem; color: var(--muted); }
+  .credit a { color: inherit; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Chess against a Neno engine</h1>
-  <p class="sub">The engine that answers is a Neno program on the server. This page only draws the board.</p>
-  <div id="bar">
-    <button id="new">New game</button>
-    <label>You play <select id="side"><option value="w">white</option><option value="b">black</option></select></label>
-    <label>Depth <select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<main class="ui-main">
+  <header class="ui-header">
+    <div class="ui-brand">
+      <span class="ui-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M8.5 21h7M10 21c0-4 1-5 1-8M14 21c0-4-1-5-1-8M8 13h8"/></svg></span>
+      <h1 class="ui-title">Chess</h1>
+    </div>
+    <button class="ui-theme" data-ui-theme aria-label="Switch theme"></button>
+  </header>
+  <p class="ui-lead">Play against an engine written in Neno. This page only draws the board.</p>
+
+  <div class="ui-card controls">
+    <div class="field"><label class="ui-label" for="side">You play</label><select class="ui-input" id="side"><option value="w">White</option><option value="b">Black</option></select></div>
+    <div class="field"><label class="ui-label" for="depth">Depth</label><select class="ui-input" id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+    <button class="ui-btn" id="new">New game</button>
   </div>
-  <div id="board"></div>
-  <div id="msg"></div>
+
+  <div class="frame"><div class="bd"><div id="board"></div><div id="ranks" aria-hidden="true"></div><div id="files" aria-hidden="true"></div></div></div>
+  <div id="msg" role="status"></div>
+  <footer class="ui-footer credit">Pieces and board: <a href="vendor/staunton/NOTICE.txt">Staunton-Pieces</a> by James Clarke, MIT licence.</footer>
 </main>
 <script>
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-const GLYPH = { k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F" };
 const $ = id => document.getElementById(id);
 let fen = START, legal = [], sel = null, last = [], busy = false, over = false, mine = "w";
 
@@ -46,6 +77,10 @@ function grid(f) {            // 8 rows of 8 characters, rank 8 first
   return f.split(" ")[0].split("/").map(r => r.replace(/\d/g, d => ".".repeat(+d)));
 }
 function name(file, rank) { return "abcdefgh"[file] + (rank + 1); }
+
+const PIECE_NAME = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
+// Warm the image cache so the pieces never blink when the board is redrawn.
+"kqrbnp".split("").forEach(t => ["w", "b"].forEach(c => { new Image().src = "vendor/staunton/pieces/" + c + t + ".webp"; }));
 
 function draw() {
   const g = grid(fen), turn = fen.split(" ")[1];
@@ -65,10 +100,15 @@ function draw() {
     if (last.includes(sq)) cls.push("last");
     if (sq === king && $("msg").dataset.check) cls.push("check");
     if (targets.includes(sq)) { cls.push("target"); if (p !== ".") cls.push("occupied"); }
-    const piece = p === "." ? "" : `<span class="${p === p.toUpperCase() ? "w" : "b"}">${GLYPH[p.toLowerCase()]}</span>`;
+    if (p !== ".") cls.push("occ");
+    const white = p === p.toUpperCase(), t = p.toLowerCase();
+    const piece = p === "." ? "" : `<img class="pc" src="vendor/staunton/pieces/${white ? "w" : "b"}${t}.webp" alt="${white ? "white" : "black"} ${PIECE_NAME[t]}" draggable="false">`;
     html += `<div class="${cls.join(" ")}" data-sq="${sq}">${piece}</div>`;
   }
   $("board").innerHTML = html;
+  const files = mine === "w" ? "abcdefgh" : "hgfedcba", ranks = mine === "w" ? "87654321" : "12345678";
+  $("files").innerHTML = files.split("").map(x => "<span>" + x + "</span>").join("");
+  $("ranks").innerHTML = ranks.split("").map(x => "<span>" + x + "</span>").join("");
 }
 
 async function post(url, body) {
@@ -110,6 +150,7 @@ $("board").addEventListener("click", e => {
 
 async function start() {
   mine = $("side").value; fen = START; sel = null; last = []; over = false;
+  draw();                       // show the board at once, the legal moves follow
   await loadLegal(); say("Your move."); draw();
   if (mine === "b") play(null);
 }
