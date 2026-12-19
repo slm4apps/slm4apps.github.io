@@ -4,7 +4,7 @@
  */
 importScripts('/neno/run/neno-run.js', '/neno/run/neno-host.js');
 
-var PROGRAMS = { shortener: '/neno/run/snip.elf', todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
+var PROGRAMS = { chess: '/neno/run/chess.elf', shortener: '/neno/run/snip.elf', todo: '/neno/run/daily.elf', petstore: '/neno/run/paws.elf', guestbook: '/neno/run/guestbook.elf', notes: '/neno/run/jot.elf' };
 var PREFIX = /^\/neno\/_run\/([a-z0-9-]+)(\/.*)?$/;
 
 self.addEventListener('install', function () { self.skipWaiting(); });
