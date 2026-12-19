@@ -14,14 +14,17 @@
   main { padding:2rem 1.2rem; max-width:34rem; }
   h1 { font-size:clamp(2rem,8vw,3rem); margin:0 0 .5rem; }
   p { color:var(--muted); } a { color:var(--link); }
+  .s4a-footer { --s4a-link:var(--link); --s4a-muted:var(--muted); margin-top:2rem; }
 </style>
+  <link rel="stylesheet" href="/brand/footer.css" />
 </head>
 <body>
 <main>
   <img src="/brand/slm4apps-icon.svg" width="56" height="56" alt="slm4apps" />
   <h1>Page not found</h1>
   <p>There is nothing at this address.</p>
-  <p><a href="/">Back to slm4apps</a> &middot; <a href="/maris3d/">Maris3D</a> &middot; <a href="/terraville/">Terraville</a> &middot; <a href="/neno/">Neno</a></p>
+  <div class="s4a-footer" data-s4a-footer data-current=""><p class="s4a-line"><a class="s4a-brand" href="/">slm4apps</a><span class="s4a-sep" aria-hidden="true">&middot;</span><a href="/neno/">Neno</a><span class="s4a-sep" aria-hidden="true">&middot;</span><a href="/maris3d/">Maris3D</a><span class="s4a-sep" aria-hidden="true">&middot;</span><a href="/terraville/">Terraville</a><span class="s4a-sep" aria-hidden="true">&middot;</span><a href="/scenebench/">SceneBench</a></p></div>
 </main>
+  <script src="/brand/footer.js" defer></script>
 </body>
 </html>

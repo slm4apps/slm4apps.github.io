@@ -21,6 +21,7 @@
     <script src="/neno/neno.js" defer></script>
     <script src="/neno/replay.js" defer></script>
     <script src="/neno/hero.js" defer></script>
+    <script src="/neno/showcase.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +31,7 @@
         <span class="here"><img src="/brand/neno-icon.svg" width="22" height="22" alt="" />Neno</span>
         <a href="#what">What it is</a>
         <a href="#demos">Apps and demos</a>
+        <a href="#built">Built with Neno</a>
         <a href="#how">How it works</a>
         <a href="#why">Why a model</a>
         <a href="#plugins">Plugins</a>
@@ -184,9 +186,32 @@
         </div>
       </section>
 
+      <section class="sec" id="built">
+        <div class="wrap">
+          <p class="eyebrow reveal">03 / BUILT WITH NENO</p>
+          <h2 class="reveal">Built with Neno</h2>
+          <p class="muted reveal">Apps people have built with Neno.</p>
+          <div class="apps showcase" id="showcase" aria-live="polite"></div>
+          <p class="muted showcase-nojs reveal" id="showcase-nojs">See the list in <a href="/neno/showcase.json">showcase.json</a>.</p>
+          <div class="challenge reveal">
+            <h3>Build something with Neno.</h3>
+            <p class="muted">Write an app in plain English, build it with Neno, and send us the repo. We feature the ones we can build from source. There is no deadline.</p>
+            <p class="muted">To be featured:</p>
+            <ul class="muted">
+              <li>The source is in a public repo with a licence.</li>
+              <li>The <code>.neno.lock</code> file is committed, so we build exactly what you built.</li>
+              <li>It builds with <code>neno build</code> and runs on any platform Neno supports.</li>
+              <li>The README says what it does in a sentence or two, with a screenshot or a short clip.</li>
+            </ul>
+            <p class="muted">Prizes: the projects with the most votes and the biggest impact share up to €1,000 in AI credits, gift cards and slm4apps merchandise. Vote with a 👍 on a submission.</p>
+            <div class="actions"><a class="btn" href="https://github.com/slm4apps/neno/issues/new?template=showcase.yml">Submit your app</a></div>
+          </div>
+        </div>
+      </section>
+
       <section class="sec" id="how">
         <div class="wrap">
-          <p class="eyebrow reveal">03 / HOW IT WORKS</p>
+          <p class="eyebrow reveal">04 / HOW IT WORKS</p>
           <h2 class="reveal">From a sentence to a server.</h2>
           <ol class="pipe reveal">
             <li class="pn"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span><h3>English line</h3><code>add it to todos</code><p>You write the app in English.</p></li>
@@ -201,7 +226,7 @@
 
       <section class="sec" id="why">
         <div class="wrap">
-          <p class="eyebrow reveal">04 / WHY A MODEL</p>
+          <p class="eyebrow reveal">05 / WHY A MODEL</p>
           <h2 class="reveal">The model is the compiler.</h2>
           <p class="muted reveal">No C. No LLVM. No interpreter. No VM.</p>
           <p class="muted reveal">A model of about half a million parameters reads each line and writes the CPU instructions directly. Neno's own runtime is written in Neno and compiled by the same model.</p>
@@ -219,7 +244,7 @@
 
       <section class="sec" id="plugins">
         <div class="wrap">
-          <p class="eyebrow reveal">05 / PLUGINS</p>
+          <p class="eyebrow reveal">06 / PLUGINS</p>
           <h2 class="reveal">Built in, and one line to add more.</h2>
           <p class="muted reveal">Sockets, HTTP, JSON, crypto and storage are built in, and only what your app uses ends up in the program. Need more? Write <code>use the mail plugin</code>.</p>
           <div class="pg reveal">
@@ -246,7 +271,7 @@
 
       <section class="sec" id="fast">
         <div class="wrap">
-          <p class="eyebrow reveal">06 / SMALL AND FAST</p>
+          <p class="eyebrow reveal">07 / SMALL AND FAST</p>
           <h2 class="reveal">1.3 MB on disk. 4.2 MB in memory.</h2>
           <div class="mt reveal">
             <div class="tile"><b>1.3<small> MB</small></b><span>Program size, database engine included</span><i class="meter" style="--v:13%" aria-hidden="true"><u></u></i></div>
@@ -262,7 +287,7 @@
 
       <section class="sec" id="install">
         <div class="wrap">
-          <p class="eyebrow reveal">07 / INSTALL</p>
+          <p class="eyebrow reveal">08 / INSTALL</p>
           <h2 class="reveal">Install and run the hello example.</h2>
           <p class="muted reveal">One command installs Neno. It puts <code>neno</code> on your PATH and fetches the model from <a href="https://huggingface.co/slm4apps/Neno">huggingface.co/slm4apps/Neno</a>, checked against its sha256. It works on macOS (Apple silicon), Linux (x86-64 and arm64) and Windows 11. The guide and reference are in the <a href="/neno/docs/">docs</a>, the code is at <a href="https://github.com/slm4apps/neno">github.com/slm4apps/neno</a>.</p>
           <pre class="code reveal" aria-label="Install commands"><span class="ln">curl -fsSL https://raw.githubusercontent.com/slm4apps/neno/main/install.sh | sh</span><span class="ln">neno run --time 15 ~/.neno/examples/hello.neno</span></pre>

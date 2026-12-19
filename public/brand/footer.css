@@ -1,0 +1,8 @@
+/* Shared footer of the slm4apps projects (see footer.js). It takes the colours and the font of the page it sits in;
+ * a page can set --s4a-link, --s4a-muted and --s4a-rule to match its own look. */
+.s4a-footer { margin: 0; padding: 1rem 1rem 1.4rem; font: inherit; font-size: .92rem; line-height: 1.6; text-align: center; color: var(--s4a-muted, inherit); border-top: 1px solid var(--s4a-rule, rgba(128, 128, 128, .28)); }
+.s4a-footer .s4a-line { margin: 0; }
+.s4a-footer a { color: var(--s4a-link, inherit); text-underline-offset: .2em; }
+.s4a-footer .s4a-brand { font-weight: 700; }
+.s4a-footer a[aria-current="page"] { font-weight: 700; text-decoration: none; }
+.s4a-footer .s4a-sep { margin: 0 .55em; opacity: .55; }

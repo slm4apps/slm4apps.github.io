@@ -289,3 +289,9 @@ svg.ico, .pi svg, .one-i svg, .pb svg, .pg-lock svg { fill:none; stroke:currentC
 .theme-toggle .i-sun { display:none; } .theme-toggle[aria-pressed=true] .i-sun { display:block; } .theme-toggle[aria-pressed=true] .i-moon { display:none; }
 @media (max-width:760px) { .top .theme-toggle { position:sticky; right:0; margin-left:0; box-shadow:-10px 0 8px 0 color-mix(in srgb, var(--bg) 92%, transparent); } }
 .cmp { display:block; width:100%; max-width:800px; height:auto; margin:2rem auto .8rem; border-radius:18px; border:1px solid var(--line); }
+
+/* Built with Neno */
+.showcase { margin-top:1.4rem; } .showcase .pill { align-self:flex-start; }
+.showcase-nojs[hidden] { display:none; }
+.challenge { margin-top:2.4rem; padding:1.6rem; border-radius:18px; border:1px solid var(--line2); background:linear-gradient(160deg,var(--card-a),var(--card-b)); }
+.challenge h3 { font-size:1.4rem; } .challenge ul { margin:.2rem 0 1rem; padding-left:1.2rem; } .challenge .actions { margin-top:1.2rem; }

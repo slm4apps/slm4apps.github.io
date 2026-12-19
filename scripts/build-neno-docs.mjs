@@ -226,7 +226,7 @@ ${html}
 
     <footer class="foot">
       <div class="wrap">
-        <p><a href="/neno/">Neno</a> &middot; <a href="/">slm4apps</a> &middot; <a href="/maris3d/">Maris3D</a> &middot; <a href="/terraville/">Terraville</a></p>
+        <p><a href="/neno/">Neno</a> &middot; <a href="/">slm4apps</a> &middot; <a href="https://slm4apps.github.io/maris3d/">Maris3D</a> &middot; <a href="https://slm4apps.github.io/terraville/">Terraville</a></p>
         <p>Open. Local. Yours.</p>
         <p class="small">This page uses no trackers and no cookies.</p>
       </div>
